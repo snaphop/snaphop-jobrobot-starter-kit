@@ -1,14 +1,15 @@
 // Verifies the kit as an agency uses it:
 //
-// - the released site-package-tool.jar, checked against its .sha256, finds every package here valid;
+// - the released site package tool, checked against its published digest, finds every package here valid;
 // - every relative link in the kit's Markdown names a file inside the kit;
 // - the Claude Code start's watcher checks a package, serves its preview, reports a change that breaks it by file
 //   while the preview keeps the last valid version, and reports it valid again once fixed.
 //
-//   node scripts/verify.mjs [--browser] [--jar PATH]
+//   node scripts/verify.mjs [--browser] [--jar PATH | --tool PATH]
 //
 // --browser runs the accessibility check as well, installing its Node modules and Chromium first, as the tool says
-// to. Without --jar, the jar comes from the kit's latest release. Needs Node.js 26 and Java 25 or later; nothing else.
+// to. --tool runs a native executable of the tool instead of the jar, which then needs no Java. Without either, the
+// jar comes from the kit's latest release. Needs Node.js 26, and Java 25 or later for the jar; nothing else.
 import {spawn, spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from "node:fs";
@@ -21,6 +22,7 @@ const kit = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const browser = args.includes("--browser");
 const named = args.indexOf("--jar") >= 0 ? resolve(args[args.indexOf("--jar") + 1]) : null;
+const executable = args.indexOf("--tool") >= 0 ? resolve(args[args.indexOf("--tool") + 1]) : null;
 const RELEASE = "https://github.com/snaphop/snaphop-jobrobot-starter-kit/releases/latest/download/";
 const PACKAGES = ["starter", "examples/northbeam", "examples/fieldnote"];
 const work = mkdtempSync(join(tmpdir(), "kit-verify-"));
@@ -37,6 +39,7 @@ function pass(message) {
 
 /** The jar named, or the latest release's, refused unless it matches the digest published beside it. */
 async function jar() {
+  if (executable) return executable;
   if (named) return named;
   const [bytes, digest] = await Promise.all(["site-package-tool.jar", "site-package-tool.jar.sha256"].map(async name => {
     const response = await fetch(RELEASE + name);
@@ -52,9 +55,15 @@ async function jar() {
   return path;
 }
 
+/** The command that runs the tool at path: the executable itself, or the jar on Java. */
+function command(path) {
+  return path === executable ? [path] : ["java", "-jar", path];
+}
+
 function tool(path, ...rest) {
-  const result = spawnSync("java", ["-jar", path, ...rest], {encoding: "utf8"});
-  if (result.error) throw new Error(`java could not be started: ${result.error.message}`);
+  const [program, ...first] = command(path);
+  const result = spawnSync(program, [...first, ...rest], {encoding: "utf8"});
+  if (result.error) throw new Error(`${program} could not be started: ${result.error.message}`);
   return result;
 }
 
@@ -167,7 +176,8 @@ async function watcher(path) {
   const folder = join(work, "package");
   cpSync(join(kit, "starter"), folder, {recursive: true});
   const port = await freePort();
-  const child = spawn(process.execPath, [join(kit, "start/claude-code/dev.mjs"), folder, "--jar", path,
+  const child = spawn(process.execPath, [join(kit, "start/claude-code/dev.mjs"), folder,
+    path === executable ? "--tool" : "--jar", path,
     "--port", String(port), "--company", "Example Health"], {stdio: ["ignore", "pipe", "pipe"]});
   let said = "";
   child.stdout.on("data", chunk => said += chunk);
