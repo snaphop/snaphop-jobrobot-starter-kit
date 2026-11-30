@@ -1,0 +1,7 @@
+# The kit is Markdown, HTML, CSS, images, fonts and two Node scripts with no dependencies. Generated output and
+# locally installed tool trees are not repository inputs.
+scan:
+  skip-dirs:
+    - "**/.git"
+    - "**/node_modules"
+    - "**/security-reports"
