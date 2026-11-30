@@ -15,7 +15,7 @@ application form.
 | [`starter/`](starter/) | A package that already follows every rule. The fastest route is to restyle a copy of it. |
 | [`start/`](start/) | How to start in [Claude Code](start/claude-code.md) or [any other tool](start/other-tools.md), such as Lovable, Replit or v0. Claude Code also uploads to Job Robot from the same session. |
 | [`examples/`](examples/) | Two finished packages by fictional agencies, `northbeam` and `fieldnote`, to see what a designed site looks like. |
-| [Releases](https://github.com/snaphop/snaphop-jobrobot-starter-kit/releases) | `site-package-tool.jar`, which checks a package on your machine exactly as the upload does. |
+| [Releases](https://github.com/snaphop/snaphop-jobrobot-starter-kit/releases) | The site package tool, which checks a package on your machine exactly as the upload does: an executable for each system, and `site-package-tool.jar` for Java. |
 
 ## The steps
 
@@ -28,20 +28,55 @@ application form.
 
 ## The site package tool
 
-Download `site-package-tool.jar` from the [latest release](https://github.com/snaphop/snaphop-jobrobot-starter-kit/releases/latest)
-and check it against the `.sha256` file beside it. It needs Java 25 or later. The accessibility check and the preview
-also need Node.js 26 and Chromium; the tool says how to install them the first time it needs them.
+### Get it
+
+From the [latest release](https://github.com/snaphop/snaphop-jobrobot-starter-kit/releases/latest), download the
+executable for your system, which needs nothing else installed:
+
+| System | File |
+|---|---|
+| macOS, Apple silicon | `site-package-macos-arm64` |
+| macOS, Intel | `site-package-macos-amd64` |
+| Windows | `site-package-windows-amd64.exe` |
+| Linux, x86-64 | `site-package-linux-amd64` |
+| Linux, ARM | `site-package-linux-arm64` |
+
+Check it against `SHA256SUMS` from the same release, then put it in your project as `site-package`
+(`site-package.exe` on Windows):
 
 ```sh
-java -jar site-package-tool.jar check my-package            # the upload's checks, then the accessibility check
-java -jar site-package-tool.jar check my-package --no-browser --json   # the same without Chromium, for a tool to read
-java -jar site-package-tool.jar convert my-export my-package
-java -jar site-package-tool.jar preview my-package          # the site with sample jobs at http://127.0.0.1:8765/
-java -jar site-package-tool.jar pack my-package             # my-package.zip and the digest the upload will show
+grep site-package-macos-arm64 SHA256SUMS | shasum -a 256 -c    # sha256sum -c on Linux
+mv site-package-macos-arm64 site-package && chmod +x site-package
 ```
 
+On Windows, compare `(Get-FileHash site-package-windows-amd64.exe).Hash` with its line in `SHA256SUMS`, then rename
+the file `site-package.exe`.
+
+The executables are not signed. On a Mac, one downloaded in a browser will not open until you allow it: run
+`xattr -d com.apple.quarantine site-package`, or allow it under **System Settings > Privacy & Security**. Windows may
+warn before it runs one; choose **More info > Run anyway**. A download with `curl` is not marked.
+
+If you would rather use Java, `site-package-tool.jar` from the same release does the same with Java 25 or later:
+write `java -jar site-package-tool.jar` wherever these pages write `./site-package`.
+
+The accessibility check and the preview also need Node.js 26 and Chromium; the tool says how to install them the
+first time it needs them.
+
+### Use it
+
+```sh
+./site-package check my-package            # the upload's checks, then the accessibility check
+./site-package check my-package --no-browser --json   # the same without Chromium, for a tool to read
+./site-package convert my-export my-package
+./site-package preview my-package          # the site with sample jobs at http://127.0.0.1:8765/
+./site-package pack my-package             # my-package.zip and the digest the upload will show
+```
+
+On Windows, write `.\site-package.exe` for `./site-package`.
+
 The tool works offline and sends nothing anywhere. Exit status 0 means the package is fine, 1 that it has problems,
-2 a usage error or an export `convert` will not guess at, and 3 that the tool could not run.
+2 a usage error or an export `convert` will not guess at, and 3 that the tool, or the accessibility check without
+`--no-browser`, could not run.
 
 A new release is cut only when the tool changes. Each release says which checks changed, so a package that passed
 an older release may need another look.
@@ -49,8 +84,9 @@ an older release may need another look.
 ## Licence
 
 The brief, the starter, the guides and the examples are under the [MIT licence](LICENSE), so copy and adapt them
-freely; the example fonts are under the SIL Open Font License, in [`font-licenses/`](font-licenses/). The jar is free
-to run and to pass on unmodified, under [its own terms](CHECKER-LICENSE.md).
+freely; the example fonts are under the SIL Open Font License, in [`font-licenses/`](font-licenses/). The site
+package tool, the jar and the executables built from it, is free to run and to pass on unmodified, under
+[its own terms](CHECKER-LICENSE.md).
 
 ## Questions and problems
 

@@ -11,9 +11,10 @@ package that passes, since the same checks decide, and this page is how. Its pro
 
 ## What you need
 
-- **`site-package-tool.jar`** from the kit's latest release, checked against the `.sha256` file beside it, and
-  **Java 25 or later** to run it. An older Java cannot load the jar and exits 1, which reads as problems with the
-  package.
+- **The site package tool for your system**, `site-package` (`site-package.exe` on Windows), from the kit's latest
+  release, checked against its `SHA256SUMS`; the kit's README says how, and how to allow it on a Mac. It needs no
+  Java. If you would rather use Java 25 or later, `site-package-tool.jar` from the same release does the same: write
+  `java -jar site-package-tool.jar` wherever this page writes `./site-package`.
 - **Node.js 26 and Chromium** for the accessibility check and the preview. The first time the tool needs Chromium
   it prints the one command that installs it.
 
@@ -36,10 +37,13 @@ package that passes, since the same checks decide, and this page is how. Its pro
 
 ## If the tool can run commands
 
-Copy `site-package-tool.jar` into the project and tell the tool to run, after each change,
+Put the executable for the system the tool runs its commands on into the project, renamed `site-package`: for a tool
+in the cloud that is usually `site-package-linux-amd64`, not your own computer's. Where that system has Java 25 or
+later, `site-package-tool.jar` does as well, and it is the one to use where the system's C library is musl rather
+than glibc, as on Alpine Linux. Then tell the tool to run, after each change,
 
 ```sh
-java -jar site-package-tool.jar check acme-careers --no-browser --json
+./site-package check acme-careers --no-browser --json
 ```
 
 and to fix every line it reports until it exits 0. If the tool can keep a process running, the Claude Code start's
@@ -58,14 +62,14 @@ Take the package folder out of the project untouched, and run `check` on it your
   not stay up.
 
 ```sh
-java -jar site-package-tool.jar check acme-careers --no-browser
+./site-package check acme-careers --no-browser
 ```
 
 If what came out is a static site that is not a package yet -- a bundler's `assets/`, a CDN font, an inline script in
 the layout -- `convert` does the mechanical part and reports every change it made and every line it left to the tool:
 
 ```sh
-java -jar site-package-tool.jar convert my-export acme-careers
+./site-package convert my-export acme-careers
 ```
 
 Give the tool every line of either report, verbatim, and take the folder out again. The rules do not bend, and
@@ -88,7 +92,7 @@ accessibility check, could not run.
 ## Look at it
 
 ```sh
-java -jar site-package-tool.jar preview acme-careers --company 'Acme Health'
+./site-package preview acme-careers --company 'Acme Health'
 ```
 
 serves the package at `http://127.0.0.1:8765/`: your own pages at `/`, and the job listing at `/jobs/`, a job, the
@@ -100,7 +104,7 @@ the package when it starts, so restart it after a change. Check the pages at 320
 When `check` passes without `--no-browser`, `pack` writes the ZIP and prints its digest:
 
 ```sh
-java -jar site-package-tool.jar pack acme-careers acme-careers.zip
+./site-package pack acme-careers acme-careers.zip
 ```
 
 Upload it on the site's **Site package** page in Job Robot, or with the upload command in your Job Robot address's

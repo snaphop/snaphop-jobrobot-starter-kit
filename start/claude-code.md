@@ -8,11 +8,12 @@ all of it. The rules the package is checked against are all in [`BRIEF.md`](../B
 
 ## What you need
 
-- **Java 25 or later**, for `site-package-tool.jar`. An older Java cannot load the jar and exits 1, which reads as
-  problems with the package.
+- **The site package tool for your system**, `site-package` (`site-package.exe` on Windows), from the kit's latest
+  release, checked against its `SHA256SUMS`; the kit's README says how, and how to allow it on a Mac. It needs no
+  Java. If you would rather use Java 25 or later, `site-package-tool.jar` from the same release does the same; the
+  watcher uses it when there is no executable beside it.
 - **Node.js 26**, for the watcher here, and for the tool's accessibility check and preview. The first time the
   tool needs Chromium it prints the one command that installs it.
-- **`site-package-tool.jar`** from the kit's latest release, checked against the `.sha256` file beside it.
 - To upload: your Job Robot address, the one you sign in at, the site's slug, and a key from an owner or admin of
   the employer's workspace (below).
 
@@ -23,7 +24,7 @@ all of it. The rules the package is checked against are all in [`BRIEF.md`](../B
    - [`starter/`](../starter/), renamed `package/`: the package Claude Code restyles;
    - [`claude-code/CLAUDE.md`](claude-code/CLAUDE.md) and [`claude-code/dev.mjs`](claude-code/dev.mjs), at the
      folder's root;
-   - `site-package-tool.jar`.
+   - `site-package` (`site-package.exe` on Windows), or `site-package-tool.jar`.
 2. Open Claude Code in that folder. It reads `CLAUDE.md`, which points it at `BRIEF.md` and the tool.
 3. Tell it the employer's brand -- colours, logo, typefaces, the tone of the words -- the site's hostname, and
    whether the employer offers job alerts and the site's assistant. If the look was explored elsewhere first, in a
