@@ -1,0 +1,6 @@
+# The tool, packed packages and what the security gate writes are not part of the kit.
+site-package-tool.jar
+*.zip
+node_modules/
+/security-reports/
+/security/__pycache__/

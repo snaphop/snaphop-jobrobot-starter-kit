@@ -1,0 +1,80 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+# One run per pull request or commit; a newer push to a pull request cancels the run it replaces,
+# while every commit on main is verified to the end.
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# This repository is public, so pull requests from forks run here: only on GitHub-hosted runners,
+# with a read-only token and no secrets. Never move these jobs to a self-hosted runner. Every action is
+# pinned to a full commit SHA, which Dependabot keeps current.
+jobs:
+  check:
+    name: Packages, links, accessibility and the watcher
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with: {distribution: temurin, java-version: '25'}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: {node-version: '26'}
+      # The released jar, checked against its digest, on every package here, with the accessibility check the
+      # upload's activation runs; and the Claude Code start's watcher, end to end.
+      - run: node scripts/verify.mjs --browser
+
+  # What an agency on a Mac or a Windows machine runs: the same jar and watcher, without the browser check.
+  test:
+    name: Packages, links and the watcher on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with: {distribution: temurin, java-version: '25'}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: {node-version: '26'}
+      - run: node scripts/verify.mjs
+
+  security:
+    name: Security checks
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Security policy regression tests
+        run: python3 -m unittest discover -s security -p 'test_*.py' -v
+      - name: Dependency, secret and configuration policy
+        run: python3 security/check.py
+      - name: Upload security reports and SBOMs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        # A refused upload, such as one over the artifact storage quota, must not fail the checks.
+        continue-on-error: true
+        with:
+          name: security-${{ github.run_id }}-${{ github.run_attempt }}
+          path: security-reports/*.json
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Remove job-scoped security images
+        if: always()
+        run: python3 security/check.py --cleanup

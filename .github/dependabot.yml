@@ -1,0 +1,10 @@
+# Keeps the actions' pinned commit SHAs current. The kit has no dependencies of its own: the jar is a release
+# asset, and the accessibility check's Node modules are installed from the lockfile the jar carries.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: CI
