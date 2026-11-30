@@ -34,7 +34,7 @@ If the export is a static site that is not a package yet, `convert` does the mec
 change it made and every line it left to the tool:
 
 ```sh
-java -jar site-package-tool.jar convert acme-careers acme-package --hostname https://careers.acme.com
+java -jar site-package-tool.jar convert acme-careers acme-package
 ```
 
 Give Lovable every line of either report, verbatim, and export again. The rules do not bend, and nothing is

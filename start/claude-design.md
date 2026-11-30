@@ -34,7 +34,7 @@ Download every file of the design, untouched, into an empty folder: the design's
 there, and `check` does not:
 
 ```sh
-java -jar site-package-tool.jar convert acme-download acme-package --hostname https://careers.acme.com
+java -jar site-package-tool.jar convert acme-download acme-package
 ```
 
 What it answers, and what to do next:
