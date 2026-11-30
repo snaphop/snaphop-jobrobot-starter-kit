@@ -59,15 +59,25 @@ jobs:
       # The options and the metadata the compiler needs travel inside the jar, in META-INF/native-image.
       - name: Compile
         shell: bash
-        run: native-image -jar dist/site-package-tool.jar -o "dist/site-package-${{ matrix.target }}"
+        run: |
+          # On Windows the compiler is a batch file, which bash runs only by its full name.
+          compiler=native-image
+          [ "$RUNNER_OS" != Windows ] || compiler=native-image.cmd
+          "$compiler" -jar dist/site-package-tool.jar -o "dist/site-package-${{ matrix.target }}"
       - name: Test it as the kit is verified, with no Java on the PATH
         shell: bash
         run: |
           ./dist/$EXECUTABLE version
-          # Every directory that holds a Java leaves the PATH, so the test proves the executable needs none.
-          PATH=$(tr ':' '\n' <<<"$PATH" | grep -viE 'java|jdk|graalvm|temurin|zulu' | paste -sd: -)
+          # A runner keeps a Java of its own, such as /usr/bin/java, which no PATH filter removes. So a java that fails
+          # loudly comes first on the PATH, and the directories of the Java toolchains leave it: anything in the test
+          # that runs Java fails it, and nothing finds a real one by its directory.
+          nojava="$(cygpath -u "$RUNNER_TEMP" 2>/dev/null || echo "$RUNNER_TEMP")/no-java"
+          mkdir -p "$nojava"
+          printf '#!/bin/sh\necho "the test of the executable ran java" >&2\nexit 97\n' >"$nojava/java"
+          chmod +x "$nojava/java"
+          PATH="$nojava:$(tr ':' '\n' <<<"$PATH" | grep -viE 'java|jdk|graalvm|temurin|zulu' | paste -sd: -)"
           unset JAVA_HOME GRAALVM_HOME
-          if command -v java; then echo "a java is still on the PATH" >&2; exit 1; fi
+          [ "$(command -v java)" = "$nojava/java" ] || { echo "java resolves to $(command -v java)" >&2; exit 1; }
           node scripts/verify.mjs --tool "dist/$EXECUTABLE"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
