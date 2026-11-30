@@ -2,11 +2,13 @@
 // package is valid, restarts the tool's preview so that it serves the current files. The preview reads a package once,
 // when it starts, which is why it is restarted rather than left running.
 //
-//   node dev.mjs [PACKAGE] [--port N] [--jar PATH] [--company NAME]
+//   node dev.mjs [PACKAGE] [--port N] [--tool PATH | --jar PATH] [--company NAME]
 //
-// PACKAGE defaults to package, the port to 8765 and the jar to site-package-tool.jar beside this file. --company is
-// the employer's name on the generated pages the preview draws, "Example Company" unless given. Needs Node 26 and
-// Java 25 or later. Nothing here talks to Job Robot: uploading is a separate step.
+// PACKAGE defaults to package and the port to 8765. The tool is the site package tool's executable for this system,
+// site-package (site-package.exe on Windows) beside this file, or the one --tool names; failing that, the jar,
+// site-package-tool.jar beside this file or the one --jar names, which needs Java 25 or later. --company is the
+// employer's name on the generated pages the preview draws, "Example Company" unless given. Needs Node 26. Nothing
+// here talks to Job Robot: uploading is a separate step.
 import {spawn, spawnSync} from "node:child_process";
 import {existsSync, statSync, watch} from "node:fs";
 import {dirname, join, resolve} from "node:path";
@@ -20,14 +22,23 @@ const option = (name, fallback) => {
   args.splice(at, 2);
   return value;
 };
+const here = dirname(fileURLToPath(import.meta.url));
 const port = option("--port", "8765");
-const jar = resolve(option("--jar", join(dirname(fileURLToPath(import.meta.url)), "site-package-tool.jar")));
+const namedTool = option("--tool", null);
+const namedJar = option("--jar", null);
+const executable = join(here, process.platform === "win32" ? "site-package.exe" : "site-package");
+// The command that runs the tool: its executable when there is one, else the jar on Java.
+const tool = namedTool ? [resolve(namedTool)]
+    : !namedJar && existsSync(executable) ? [executable]
+    : ["java", "-jar", resolve(namedJar ?? join(here, "site-package-tool.jar"))];
 const company = option("--company", null);
 const named = company ? ["--company", company] : [];
 const folder = resolve(args[0] ?? "package");
 
 if (!/^[0-9]{1,5}$/.test(port)) fail(`--port is a number, not ${port}`);
-if (!existsSync(jar)) fail(`${jar} is not here: download site-package-tool.jar from the starter kit's latest release`);
+if (!existsSync(tool.at(-1))) {
+  fail(`${tool.at(-1)} is not here: download the site package tool for your system from the starter kit's latest release`);
+}
 if (!existsSync(folder) || !statSync(folder).isDirectory()) fail(`${folder} is not a folder`);
 
 let preview = null;
@@ -46,8 +57,8 @@ function stamp() {
 
 /** The check, as the upload runs it, without the browser half; true when the package is valid. */
 function check() {
-  const result = spawnSync("java", ["-jar", jar, "check", folder, "--no-browser", ...named], {encoding: "utf8"});
-  if (result.error) fail(`java could not be started: ${result.error.message}`);
+  const result = spawnSync(tool[0], [...tool.slice(1), "check", folder, "--no-browser", ...named], {encoding: "utf8"});
+  if (result.error) fail(`${tool[0]} could not be started: ${result.error.message}`);
   const lines = `${result.stdout}${result.stderr}`.split("\n")
       .filter(line => line.trim() && !line.startsWith("accessibility: skipped"));
   console.log(`\n[${stamp()}] ${result.status === 0 ? "valid" : "problems"}`);
@@ -66,7 +77,8 @@ function stop() {
 
 async function restart() {
   await stop();
-  preview = spawn("java", ["-jar", jar, "preview", folder, "--port", port, ...named], {stdio: ["ignore", "pipe", "pipe"]});
+  preview = spawn(tool[0], [...tool.slice(1), "preview", folder, "--port", port, ...named],
+      {stdio: ["ignore", "pipe", "pipe"]});
   let announced = false;
   preview.stdout.on("data", chunk => {
     if (!announced) {
