@@ -1,0 +1,88 @@
+# Start in Claude Code
+
+How to build an employer's career site in Claude Code, see every change in a few seconds, and upload it to Job Robot
+from the same session. Claude Code
+writes the package as files on your machine, runs the same checks the upload runs, and uploads it with a key from the
+employer's workspace. You never need Job Robot's source code: this kit, the site package tool and the workspace are
+all of it. The rules the package is checked against are all in [`BRIEF.md`](../BRIEF.md).
+
+## What you need
+
+- **Java 25 or later**, for `site-package-tool.jar`. An older Java cannot load the jar and exits 1, which reads as
+  problems with the package.
+- **Node.js 26**, for the watcher here, and for the tool's accessibility check and preview. The first time the
+  tool needs Chromium it prints the one command that installs it.
+- **`site-package-tool.jar`** from the kit's latest release, checked against the `.sha256` file beside it.
+- To upload: your Job Robot address, the one you sign in at, the site's slug, and a key from an owner or admin of
+  the employer's workspace (below).
+
+## Set up the project
+
+1. Make a folder for the site, and copy into it:
+   - [`BRIEF.md`](../BRIEF.md);
+   - [`starter/`](../starter/), renamed `package/`: the package Claude Code restyles;
+   - [`claude-code/CLAUDE.md`](claude-code/CLAUDE.md) and [`claude-code/dev.mjs`](claude-code/dev.mjs), at the
+     folder's root;
+   - `site-package-tool.jar`.
+2. Open Claude Code in that folder. It reads `CLAUDE.md`, which points it at `BRIEF.md` and the tool.
+3. Tell it the employer's brand -- colours, logo, typefaces, the tone of the words -- the site's hostname, and
+   whether the employer offers job alerts and the site's assistant.
+
+## See every change as you make it
+
+Ask Claude Code to start the watcher, or run it yourself in a second terminal:
+
+```sh
+node dev.mjs package --company 'Acme Health'
+```
+
+`--company` puts the employer's name on the generated pages, which otherwise say Example Company. On every save it runs `check` and prints what is wrong, by file and line, or that the package is valid; while it is
+valid, the preview at `http://127.0.0.1:8765/` shows the current files: your own pages, and the job listing, a job,
+the application form and its confirmation drawn in your layout with sample jobs. Reload the browser after a save.
+Claude Code fixes what `check` reports before it moves on.
+
+Two things `check` does not settle on your machine:
+
+- **Links between your pages.** A link to a page the package does not have passes `check`, and the release that would
+  publish it is refused, listing each by page and target. Follow your own links in the preview.
+- **The accessibility check, until it is installed.** Without its Node modules and Chromium, `check` prints
+  `accessibility: not run` with the command that installs them, and still exits 0. Install them and run `check` again
+  before you call a version finished.
+
+## Upload it to Job Robot
+
+1. Ask an owner or admin of the employer's workspace to create a key for it: on **Credentials**, a new service
+   account named for the project, with the role **Designer** and the scope **Manage site packages**. A designer's
+   key uploads, lists and discards the site's packages and nothing else: it reads no job, application or setting, and
+   cannot activate anything. The secret is shown once. Revoke it on the same page when the work is done.
+2. Put the address, the site's slug and the key in the terminal you start Claude Code from, never in the
+   conversation. The site's id is its slug, shown under its name on Job Robot's **Sites** page.
+
+   ```sh
+   export JOBROBOT_URL='https://the address you sign in at'
+   export JOBROBOT_SITE='the site slug'
+   export JOBROBOT_KEY='the key'
+   ```
+
+3. Ask Claude Code to upload. It runs `check` with the accessibility check as well, `pack`s the ZIP, and sends it
+   with the upload command in `$JOBROBOT_URL/llms.txt`. Job Robot checks it again and answers its digest, or each
+   problem by file and line, which Claude Code fixes before it uploads again.
+4. On the **Site package** page, **Preview listing** and **Preview a job** show the package with the site's own jobs.
+   Someone allowed to change the site's branding activates it there, which publishes it. Claude Code cannot activate:
+   putting a design in front of candidates is a person's decision.
+
+Upload when a version is worth showing, not on every save: each upload is kept as a version and runs Job Robot's own
+accessibility check.
+
+## Rounds recorded
+
+| Date | Tool | Brief | What came out | Rounds to pass |
+|---|---|---|---|---|
+| 2026-11-30 | Claude Code | yes | A home page, a content page and the layout, in the project's `package/` | 1 |
+
+The 2026-11-30 run was made by a fresh Claude Code agent given only the kit and the released jar, told not to look at
+anything else, for a fictional employer, Acme Health. Every check it ran was valid, and the accessibility check passed
+once installed. Looking at the preview, it found what `check` cannot: that the brief described the listing's markup as
+it was before the search, so the starter's listing rules matched nothing, and a starter rule that indented its own
+cards. Both were fixed in the kit the same day. Each run with this page adds a row here, and its package is kept as a
+test case.

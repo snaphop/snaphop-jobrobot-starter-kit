@@ -5,7 +5,7 @@ upload it as a Job Robot site package. The rules the package is
 checked against are all in [`BRIEF.md`](../BRIEF.md). Nothing about a tool is special-cased on upload, so what
 works in one works in all of them.
 
-The supported tools are [Claude Design](claude-design.md) and [Lovable](lovable.md), the ones with a page of their
+The supported tools are [Claude Design](claude-design.md), [Lovable](lovable.md) and [Claude Code](claude-code.md), the ones with a page of their
 own. Another tool can still produce a package that passes, since the same checks decide, but no run vouches for it
 and its problems are not ones we fix for it.
 

@@ -79,9 +79,13 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
   describing the work they want, with no account, and the product emails them new roles that match. Leave the link
   out if they do not offer alerts, because the page is not there until they do. Do not build a sign-up form of your
   own: the alert, its address and its confirmation are the product's, on the apply hostname.
-- Style the generated markup. It uses plain elements: the listing is `<main>` with an `<h1>`, then one `<article>`
-  per job holding an `<h2>` with the link, a paragraph and a `<time>`, then a `<nav>` for pages. A job page is
-  `<main>` with a back link, an `<h1>`, the description, and `<a class="button">` to apply. The apply form is a
+- Style the generated markup. It uses plain elements. The listing is `<main>` with an `<h1>`, then the search's own
+  `<div data-snaphop-jobsearch>`, holding a `<p>` with the count, a `<nav aria-label="Browse jobs">` of `<section>`s,
+  and `<div id="jobs">` with one `<article>` per job -- an `<h2>` with the link, a paragraph for each fact and a
+  `<time>` -- then a `<nav aria-label="Job pages">`. When a visitor searches, the search draws its results in that
+  `<div>` in its own design. A job page is `<main>` with a back link, an `<h1>`, the company, a paragraph for each fact
+  as `<strong>` and its value, the description, a `<section>` of what the role requires, `<a class="button">` to apply,
+  a `<section class="share">` of share links, and a link to its Markdown. The apply form is a
   `<form>` with `<label>`s, `<fieldset>`s, inputs and a `<button type="submit">`, with `#form-errors` and
   `[role="alert"]` for errors. The starter's stylesheet covers all of it under the comment *Generated pages*.
 
