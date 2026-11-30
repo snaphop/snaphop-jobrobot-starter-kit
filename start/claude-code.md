@@ -26,7 +26,9 @@ all of it. The rules the package is checked against are all in [`BRIEF.md`](../B
    - `site-package-tool.jar`.
 2. Open Claude Code in that folder. It reads `CLAUDE.md`, which points it at `BRIEF.md` and the tool.
 3. Tell it the employer's brand -- colours, logo, typefaces, the tone of the words -- the site's hostname, and
-   whether the employer offers job alerts and the site's assistant.
+   whether the employer offers job alerts and the site's assistant. If the look was explored elsewhere first, in a
+   design canvas or a mockup, give Claude Code a screenshot of it, or its downloaded file, as the reference to build
+   from: the package is still written here, as files.
 
 ## See every change as you make it
 
@@ -41,13 +43,13 @@ valid, the preview at `http://127.0.0.1:8765/` shows the current files: your own
 the application form and its confirmation drawn in your layout with sample jobs. Reload the browser after a save.
 Claude Code fixes what `check` reports before it moves on.
 
-Two things `check` does not settle on your machine:
+`check` also builds a release from the package with the sample jobs and runs publication's own checks on it, so a
+link to a page the package does not have is reported by file, as `refused at publication`, before you upload. A link
+to one particular job is a `needs` line instead, since only the site's own jobs decide whether it exists.
 
-- **Links between your pages.** A link to a page the package does not have passes `check`, and the release that would
-  publish it is refused, listing each by page and target. Follow your own links in the preview.
-- **The accessibility check, until it is installed.** Without its Node modules and Chromium, `check` prints
-  `accessibility: not run` with the command that installs them, and still exits 0. Install them and run `check` again
-  before you call a version finished.
+The accessibility check needs its Node modules and Chromium. Until they are installed, `check` without `--no-browser`
+prints `accessibility: not run` with the command that installs them, and exits 3: a version is not finished until it
+runs.
 
 ## Upload it to Job Robot
 
@@ -82,7 +84,10 @@ accessibility check.
 
 The 2026-11-30 run was made by a fresh Claude Code agent given only the kit and the released jar, told not to look at
 anything else, for a fictional employer, Acme Health. Every check it ran was valid, and the accessibility check passed
-once installed. Looking at the preview, it found what `check` cannot: that the brief described the listing's markup as
-it was before the search, so the starter's listing rules matched nothing, and a starter rule that indented its own
-cards. Both were fixed in the kit the same day. Each run with this page adds a row here, and its package is kept as a
+once installed. Looking at the preview, it found what `check` could not: that the brief described the listing's markup
+as it was before the search, so the starter's listing rules matched nothing, and a starter rule that indented its own
+cards. Both were fixed in the kit the same day. It also found that `check` passed a link to a deleted page and an
+accessibility check that had not run; the next release of the tool reports both. That release, run on the same
+package, found one more thing: the layout's `og:url`, which the brief's own example had put there and publication
+refuses. The brief no longer suggests one, and the upload refuses it. Each run with this page adds a row here, and its package is kept as a
 test case.

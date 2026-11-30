@@ -18,12 +18,10 @@ listing, job pages and application form into, and any pages of the employer's ow
 3. Look at the result: the preview serves your own pages at `/`, the job listing at `/jobs/`, a job at
    `/jobs/accessibility-sample-job.html` and the application form at `/apply/accessibility-sample-job`. Check them at
    320 and at 1280 pixels wide if you can open a browser.
-4. Follow every link between your pages in the preview: `check` does not catch a link to a page the package does not
-   have, and the release that would publish it is refused.
-5. Before you call a version finished, run `java -jar site-package-tool.jar check package` without `--no-browser`, so
-   the accessibility check runs too, and fix what it reports. If it says `accessibility: not run`, it still exits 0:
-   run the install command it prints and check again. Only the generated pages block activation, but fix your own
-   pages' findings as well.
+4. Before you call a version finished, run `java -jar site-package-tool.jar check package` without `--no-browser`, so
+   the accessibility check runs too, and fix what it reports. If it says `accessibility: not run` and exits 3, run
+   the install command it prints and check again. Only the generated pages block activation, but fix your own pages'
+   findings as well.
 
 ## Uploading
 

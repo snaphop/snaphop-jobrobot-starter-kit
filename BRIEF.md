@@ -66,8 +66,9 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
   the page it frames, and absolute on the site's address where the layout frames the apply form on a second hostname.
   `https://careers.acme.com/about/` would leave the employer's website. The stylesheet, icon and images the layout
   loads are root-relative too, `/static/site.css`, and must name files in the package.
-- Where a tag needs the site's absolute address, as an `og:url` meta tag does, begin its value with `{{base}}`:
-  `<meta property="og:url" content="{{base}}/">`.
+- Where a tag needs the site's absolute address, as an `og:image` meta tag does, begin its value with `{{base}}`:
+  `<meta property="og:image" content="{{base}}/static/img/share.png">`. Leave out `og:url` and a canonical link:
+  `{{head}}` brings both, with each page's own address, and the upload refuses the layout's own.
 - Link to `/jobs/` for the listing, `/jobs/locations/` and `/jobs/categories/` for the directories. Do not draw
   a jobs list, a search box or an apply form of your own in the layout.
 - If the employer offers the site's assistant, link to it at `/assist/` on the **apply hostname**, which is the

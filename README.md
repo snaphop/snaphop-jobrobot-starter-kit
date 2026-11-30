@@ -1,7 +1,7 @@
 # SnapHop Job Robot starter kit
 
-Everything an agency needs to design an employer's career site in an AI design tool -- Claude Design, Lovable or
-Claude Code, the three supported, or any other -- and hand it over as a **site package** for SnapHop Job Robot.
+Everything an agency needs to design an employer's career site with an AI tool -- Claude Code, the one
+supported, or any other, such as Lovable, Replit or v0 -- and hand it over as a **site package** for SnapHop Job Robot.
 
 A site package is a folder of plain HTML, CSS, images and fonts: the frame Job Robot renders its job listing, job
 pages and apply form into, and any pages of your own. You design it; Job Robot generates the job pages and runs the
@@ -13,7 +13,7 @@ application form.
 |---|---|
 | [`BRIEF.md`](BRIEF.md) | The package rules, written as instructions for a design tool. Put it into the tool before you design. |
 | [`starter/`](starter/) | A package that already follows every rule. The fastest route is to restyle a copy of it. |
-| [`start/`](start/) | How to start in [Claude Design](start/claude-design.md), [Lovable](start/lovable.md), [Claude Code](start/claude-code.md) or [any other tool](start/other-tools.md). Claude Code also uploads to Job Robot from the same session. |
+| [`start/`](start/) | How to start in [Claude Code](start/claude-code.md) or [any other tool](start/other-tools.md), such as Lovable, Replit or v0. Claude Code also uploads to Job Robot from the same session. |
 | [`examples/`](examples/) | Two finished packages by fictional agencies, `northbeam` and `fieldnote`, to see what a designed site looks like. |
 | [Releases](https://github.com/snaphop/snaphop-jobrobot-starter-kit/releases) | `site-package-tool.jar`, which checks a package on your machine exactly as the upload does. |
 
