@@ -41,7 +41,7 @@ If the export is a static site that is not a package yet -- a bundler's `assets/
 the layout -- `convert` does the mechanical part and reports every change it made and every line it left to you:
 
 ```sh
-java -jar site-package-tool.jar convert my-export my-package --hostname https://careers.acme.com
+java -jar site-package-tool.jar convert my-export my-package
 ```
 
 Paste every line of either report back into the tool and export again. No tool has needed more than two rounds so
