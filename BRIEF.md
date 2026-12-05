@@ -126,6 +126,21 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
   declared media host, and a video's `poster` an image in the package or a host declared under `images`. A looping
   video that plays by itself needs a control that pauses it (WCAG 2.2.2), and should not play for a visitor who asks
   for reduced motion.
+- A content page may show a job's application form in a frame, as a job page of your own might. Frame
+  the job's `applyUrl` from `jobs/full.json` with `?embed=1` added, declare the apply hostname under `frames` in
+  `package.json`, and give the frame a `title`:
+
+  ```html
+  <iframe id="apply" title="Application for Site Engineer" src="https://careers-apply.acme.com/apply/ID?embed=1"></iframe>
+  ```
+
+  The form inside is drawn with your layout's head, so your stylesheet styles it: target `body[data-apply-embed]`
+  and `#application-form`. It tells the page three things by `postMessage`, each `{type: "snaphop-apply", event}`:
+  `ready`, `height` with the number of pixels to size the frame to, and `focus` with the offset to scroll to when it
+  moves focus to a field. Listen only to messages whose `origin` is the apply hostname's, and if no `ready` arrives
+  within a few seconds, replace the frame with a link to the `applyUrl`: that is what a site whose addresses cannot
+  frame it looks like -- an own career domain whose apply flow stays on the SnapHop address, or the employer's website
+  under a path until they ask for it. The page never sees what the candidate types.
 - No product data is available in a content page. There is no slot, no jobs feed and no company name; write the
   name out.
 
@@ -176,7 +191,9 @@ words go. Give them this paragraph to adapt:
   for a visitor to object, drawn in your layout and published only while the site counts them), and any root file named as 32
   hexadecimal characters and `.txt`, which is where a site's IndexNow key goes. Bundlers default to `assets/`; use
   `static/` instead.
-- CSS is parsed. `url()` and `@import` must name files in the package, relative to the stylesheet.
+- CSS is parsed. `url()` and `@import` must name files in the package, relative to the stylesheet. A `url()`,
+  `image()` or `image-set()` whose value comes from `var()`, `env()`, `attr()`, `if()` or a custom function
+  (`--name()`) is refused, since the check cannot tell which file it names.
 - Every link within the site must name a page or file the site publishes: in `layout.html` and in each content
   page, every relative or root-relative `href`, form action and `src`, and every absolute link to the career
   hostname. A release with one that does not is refused before it goes live, and the Releases page lists each by page
