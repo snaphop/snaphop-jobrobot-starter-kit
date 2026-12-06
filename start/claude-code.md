@@ -3,7 +3,7 @@
 How to build an employer's career site in Claude Code, see every change in a few seconds, and upload it to Job Robot
 from the same session. Claude Code
 writes the package as files on your machine, runs the same checks the upload runs, and uploads it with a key from the
-employer's workspace. You never need Job Robot's source code: this kit, the site package tool and the workspace are
+employer's workspace on the SnapHop dashboard. You never need Job Robot's source code: this kit, the site package tool and the workspace are
 all of it. The rules the package is checked against are all in [`BRIEF.md`](../BRIEF.md).
 
 ## What you need
@@ -14,8 +14,8 @@ all of it. The rules the package is checked against are all in [`BRIEF.md`](../B
   watcher uses it when there is no executable beside it.
 - **Node.js 26**, for the watcher here, and for the tool's accessibility check and preview. The first time the
   tool needs Chromium it prints the one command that installs it.
-- To upload: your Job Robot address, the one you sign in at, the site's slug, and a key from an owner or admin of
-  the employer's workspace (below).
+- To upload: the employer's workspace ID, the site's slug, and a key from an owner or admin of the employer's
+  workspace (below).
 
 ## Set up the project
 
@@ -54,25 +54,31 @@ runs.
 
 ## Upload it to Job Robot
 
-1. Ask an owner or admin of the employer's workspace to create a key for it: on **Credentials**, a new service
-   account named for the project, with the role **Designer** and the scope **Manage site packages**. A designer's
-   key uploads, lists and discards the site's packages and nothing else: it reads no job, application or setting, and
-   cannot activate anything. The secret is shown once. Revoke it on the same page when the work is done.
-2. Put the address, the site's slug and the key in the terminal you start Claude Code from, never in the
-   conversation. The site's id is its slug, shown under its name on Job Robot's **Sites** page.
+1. Ask an owner or admin of the employer's workspace to create a key for it. They sign in to the SnapHop dashboard,
+   [dash.snaphop.ai](https://dash.snaphop.ai), open **Credentials** and choose **New key**: held by a service account
+   named for the project, with the role **Designer** in Career Sites and its one scope, **Upload site packages**. A
+   designer's key uploads, lists and discards the site's packages and nothing else: it reads no job, application or
+   setting, and cannot activate anything. The secret is shown once. Revoke it on the same page when the work is done.
+   A key made in Job Robot before it moved to the dashboard no longer works.
+2. Put the workspace's API address, the site's slug and the key in the terminal you start Claude Code from, never in
+   the conversation. The workspace ID is `ws_` and 32 letters and digits: the part after `/w/` in the address of any
+   Career Sites page on the dashboard. The site's id is its slug, shown under its name on Career Sites' **Sites**
+   page.
 
    ```sh
-   export JOBROBOT_URL='https://the address you sign in at'
+   export JOBROBOT_API='https://api.snaphop.ai/v1/workspaces/the workspace ID/jobrobot'
    export JOBROBOT_SITE='the site slug'
-   export JOBROBOT_KEY='the key'
+   export JOBROBOT_TOKEN='the key'
    ```
 
 3. Ask Claude Code to upload. It runs `check` with the accessibility check as well, `pack`s the ZIP, and sends it
-   with the upload command in `$JOBROBOT_URL/llms.txt`. Job Robot checks it again and answers its digest, or each
-   problem by file and line, which Claude Code fixes before it uploads again.
-4. On the **Site package** page, **Preview listing** and **Preview a job** show the package with the site's own jobs.
-   Someone allowed to change the site's branding activates it there, which publishes it. Claude Code cannot activate:
-   putting a design in front of candidates is a person's decision.
+   with the upload command in Job Robot's guide, [jobrobot.snaphop.ai/llms.txt](https://jobrobot.snaphop.ai/llms.txt).
+   Job Robot checks it again and answers its digest, or each problem by file and line, which Claude Code fixes before
+   it uploads again.
+4. In Career Sites on the dashboard, the site's **Design** tab has the **Site package** page, where **Preview** opens
+   the whole site with the package and the site's own jobs in a new tab. Someone allowed to change the site's branding
+   activates it there, which publishes it. Claude Code cannot activate: putting a design in front of candidates is a
+   person's decision.
 
 Upload when a version is worth showing, not on every save: each upload is kept as a version and runs Job Robot's own
 accessibility check.

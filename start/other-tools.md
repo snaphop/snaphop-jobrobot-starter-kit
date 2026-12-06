@@ -107,11 +107,12 @@ When `check` passes without `--no-browser`, `pack` writes the ZIP and prints its
 ./site-package pack acme-careers acme-careers.zip
 ```
 
-Upload it on the site's **Site package** page in Job Robot, or with the upload command in your Job Robot address's
-`/llms.txt`, using a key an owner or admin creates on **Credentials**: a service account with the role **Designer**,
-which uploads, lists and discards packages and nothing else. Job Robot checks the package again. It then waits on the
-Site package page, where **Preview listing** and **Preview a job** show it with the site's own jobs, until someone
-allowed to change the site's branding activates it.
+Upload it on the site's **Site package** page in Career Sites on the SnapHop dashboard, or with the upload command in
+Job Robot's guide, [jobrobot.snaphop.ai/llms.txt](https://jobrobot.snaphop.ai/llms.txt), using a key an owner or admin
+creates on the dashboard's **Credentials**: held by a service account, with the role **Designer** in Career Sites and
+its one scope, **Upload site packages**, which uploads, lists and discards packages and nothing else. Job Robot checks
+the package again. It then waits on the Site package page, where **Preview** opens the whole site with it and the
+site's own jobs, until someone allowed to change the site's branding activates it.
 
 ## Runs recorded
 
