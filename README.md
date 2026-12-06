@@ -22,8 +22,8 @@ application form.
 1. **Start** in your tool with the brief and the starter, as the page for that tool in `start/` describes.
 2. **Check** what the tool exports with the site package tool, and paste every line of its report back into the
    tool until it passes. A tool that can run commands can run the check itself.
-3. **Pack** the folder into the ZIP to upload, and upload it from the Site package page of the employer's Job Robot
-   workspace, or with the upload command in its `/llms.txt` and a Designer key, as the Claude Code guide shows. The
+3. **Pack** the folder into the ZIP to upload, and upload it from the Site package page in Career Sites on the SnapHop
+   dashboard, or with the upload command in Job Robot's `/llms.txt` and a Designer key, as the Claude Code guide shows. The
    upload runs the same checks; the employer activates the site once its accessibility check passes.
 
 ## The site package tool

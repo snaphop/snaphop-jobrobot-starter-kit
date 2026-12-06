@@ -28,16 +28,19 @@ listing, job pages and application form into, and any pages of the employer's ow
 
 Upload only when the person you are working with asks you to.
 
-1. `JOBROBOT_URL`, `JOBROBOT_SITE` and `JOBROBOT_KEY` must be set in the environment. Never print the key, write it
-   to a file, or ask for it in the conversation: if one is not set, say how to set it, as `start/claude-code.md` in
-   the starter kit does.
+1. `JOBROBOT_API`, `JOBROBOT_SITE` and `JOBROBOT_TOKEN` must be set in the environment. Never print the key, write
+   it to a file, or ask for it in the conversation: if one is not set, say how to set it, as `start/claude-code.md` in
+   the starter kit does. `JOBROBOT_URL` and `JOBROBOT_KEY` are the names from before Job Robot moved to the SnapHop
+   dashboard, and its old keys no longer work: if only those are set, say so and how to set the new ones.
 2. Run the full check above, then `./site-package pack package package.zip`.
-3. Read `$JOBROBOT_URL/llms.txt`, find the command that uploads a site package, and run it with `$JOBROBOT_SITE`
-   for `SITE_ID`, `$JOBROBOT_KEY` for the key and `@package.zip` as the body. Prefer that command to an MCP tool: it
-   sends the file as it is.
-4. If the answer is `PACKAGE_INVALID`, fix every problem it lists and upload again. Otherwise report the package's
-   `sha256` and say that someone allowed to change the site's branding activates it from the Site package page. You
-   cannot activate it, and must not try another way.
+3. Read `https://jobrobot.snaphop.ai/llms.txt`, find the command that uploads a site package, and run it with
+   `$JOBROBOT_API` for `API`, `$JOBROBOT_SITE` for `SITE_ID`, `$JOBROBOT_TOKEN` for the key and `@package.zip` as
+   the body. Prefer that command to the MCP tool: it sends the file as it is.
+4. If the answer is `PACKAGE_INVALID`, fix every problem it lists and upload again. If it is `401`, the key is unknown,
+   expired or revoked; `403` `SCOPE_DENIED`, the key lacks **Upload site packages**; `404` `SITE_NOT_FOUND`, the site
+   is not in that workspace: say which, and ask the person to fix it rather than retrying. Otherwise report the
+   package's `sha256` and say that someone allowed to change the site's branding activates it from the Site package
+   page in Career Sites on the dashboard. You cannot activate it, and must not try another way.
 
 ## Content
 
