@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} | {{company}}</title>
+<link rel="stylesheet" href="/static/site.css">
+{{head}}
+</head>
+<body>
+<a class="skip" href="#page-content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="logo" href="/">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-word"><b>{{company}}</b><span>Careers</span></span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <ul>
+        <li><a href="/jobs/"><small aria-hidden="true">01</small>Roles</a></li>
+        <li><a href="/jobs/categories/"><small aria-hidden="true">02</small>Teams</a></li>
+        <li><a href="/jobs/locations/"><small aria-hidden="true">03</small>Locations</a></li>
+        <li><a href="/jobs/types/"><small aria-hidden="true">04</small>Job types</a></li>
+        <li><a class="btn btn--sig nav-cta" href="/jobs/">Search jobs</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="wrap page" id="page-content">
+{{content}}
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="logo-word"><b>{{company}}</b><span>Careers</span></span>
+        </a>
+        <p>Search the open roles and apply online.</p>
+      </div>
+      <nav aria-label="Careers">
+        <h2>Careers</h2>
+        <ul>
+          <li><a href="/">Careers home</a></li>
+          <li><a href="/jobs/">All jobs</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Browse jobs by">
+        <h2>Browse</h2>
+        <ul>
+          <li><a href="/jobs/categories/">Jobs by team</a></li>
+          <li><a href="/jobs/locations/">Jobs by location</a></li>
+          <li><a href="/jobs/types/">Jobs by type</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-bar">
+      <span>{{company}} / Careers</span>
+      <a href="/jobs/">Open roles <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

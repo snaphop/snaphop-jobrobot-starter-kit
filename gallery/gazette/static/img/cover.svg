@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#16130F" stroke-width="1"/></pattern>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#16130F" opacity=".5"/></pattern>
+    <clipPath id="sunclip"><rect x="0" y="0" width="480" height="232"/></clipPath>
+  </defs>
+  <rect width="480" height="360" fill="#ECE7DB"/>
+  <g stroke="#16130F" stroke-opacity=".12">
+    <path d="M0 60H480M0 120H480M0 180H480M0 240H480M0 300H480M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360"/>
+  </g>
+  <g clip-path="url(#sunclip)"><circle cx="300" cy="232" r="118" fill="#8A1C1C"/></g>
+  <g fill="none" stroke="#16130F" stroke-width="1.2">
+    <circle cx="300" cy="232" r="140" stroke-dasharray="2 6"/>
+    <circle cx="300" cy="232" r="166" stroke-opacity=".5"/>
+  </g>
+  <rect x="0" y="232" width="480" height="128" fill="#16130F"/>
+  <rect x="40" y="150" width="70" height="82" fill="url(#hatch)" stroke="#16130F"/>
+  <rect x="110" y="120" width="44" height="112" fill="#F4F1EA" stroke="#16130F"/>
+  <path d="M154 232V176L184 160V232Z" fill="#16130F"/>
+  <rect x="196" y="186" width="32" height="46" fill="url(#dots)" stroke="#16130F"/>
+  <path d="M400 232V140H420V232" fill="#F4F1EA" stroke="#16130F"/>
+  <path d="M400 140h20" stroke="#8A1C1C" stroke-width="4"/>
+  <g fill="none" stroke="#F4F1EA" stroke-width="1.4">
+    <path d="M0 300 C 120 260, 200 340, 300 290 S 440 270, 480 286"/>
+    <path d="M0 330 C 140 300, 260 350, 360 318 S 460 312, 480 316" stroke-dasharray="4 5"/>
+  </g>
+  <circle cx="300" cy="290" r="5" fill="#8A1C1C" stroke="#F4F1EA" stroke-width="1.5"/>
+  <circle cx="90" cy="281" r="4" fill="#F4F1EA"/>
+</svg>

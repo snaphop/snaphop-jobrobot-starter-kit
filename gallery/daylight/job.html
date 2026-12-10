@@ -1,0 +1,24 @@
+<main class="jobpage">
+  <a class="back" href="{{job.back}}">All jobs</a>
+  <div class="sheet">
+    <div class="sh-sky">
+      <p class="job-team">{{job.company}}</p>
+      <h1>{{job.title}}</h1>
+      <p class="sh-where"><span class="mini-orb" aria-hidden="true"></span>{{job.places}}</p>
+    </div>
+    <div class="sh-body">
+      {{job.facts}}
+      {{job.summary}}
+      {{job.description}}
+      {{job.requirements}}
+      <div class="sh-foot">
+        {{job.apply}}
+      </div>
+      {{job.applyForm}}
+      {{job.accommodation}}
+      {{job.share}}
+    </div>
+  </div>
+  {{job.related}}
+  <p class="jobpage-md"><a href="{{job.markdown}}">Read as Markdown</a></p>
+</main>

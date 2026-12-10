@@ -1,0 +1,18 @@
+<main class="job-detail">
+  <a class="job-back" href="{{job.back}}">All jobs</a>
+  <p class="job-kicker">{{job.fact:categories}}</p>
+  <h1>{{job.title}}</h1>
+  <p class="job-meta"><span class="job-meta__company">{{job.company}}</span> <span class="job-meta__places">{{job.places}}</span> <span class="job-meta__posted">Posted {{job.posted}}</span></p>
+  {{job.apply}}
+  {{job.facts}}
+  {{job.summary}}
+  <div class="job-body">
+    {{job.description}}
+  </div>
+  {{job.requirements}}
+  {{job.applyForm}}
+  {{job.accommodation}}
+  {{job.share}}
+  {{job.related}}
+  <p class="job-foot"><a href="{{job.markdown}}">Read as Markdown</a></p>
+</main>

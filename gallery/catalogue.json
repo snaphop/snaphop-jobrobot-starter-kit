@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "id": "horizon",
+      "name": "Horizon",
+      "description": "A clean, modern site in indigo on white, with a wide search bar.",
+      "version": 1,
+      "sha256": "87f43a5cdf12e4b27fbd9e526744e3ec0748e3d11f0e6a93caf50f63ad87fa19",
+      "colors": [
+        "#ffffff",
+        "#0e1124",
+        "#3b3fe4"
+      ],
+      "font": "Inter",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/inter-400.woff2",
+        "static/fonts/inter-500.woff2",
+        "static/fonts/inter-600.woff2",
+        "static/fonts/inter-700.woff2",
+        "static/home.js",
+        "static/img/hero-art.svg",
+        "static/img/pin.svg",
+        "static/img/search.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "blueprint",
+      "name": "Blueprint",
+      "description": "A bold technical look: ink borders, square corners and signal orange.",
+      "version": 1,
+      "sha256": "c49454ab725124a9bdb5f32d7859e838f37d21497d5362426b8d76d6f3a3577c",
+      "colors": [
+        "#ffffff",
+        "#0a0a0a",
+        "#ff4f00"
+      ],
+      "font": "Archivo",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/archivo-400.woff2",
+        "static/fonts/archivo-600.woff2",
+        "static/fonts/archivo-800.woff2",
+        "static/fonts/archivo-900.woff2",
+        "static/fonts/jetbrains-mono-400.woff2",
+        "static/fonts/jetbrains-mono-700.woff2",
+        "static/home.js",
+        "static/img/drawing.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "care",
+      "name": "Care",
+      "description": "A warm, friendly site in teal and coral with rounded shapes.",
+      "version": 1,
+      "sha256": "38310345e25f16ba4ab015ddc66d14d24a2301a9cb9598d20ae5c19f8fdf3847",
+      "colors": [
+        "#fffdfb",
+        "#15302c",
+        "#0f766e"
+      ],
+      "font": "Lexend",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/figtree-400.woff2",
+        "static/fonts/figtree-600.woff2",
+        "static/fonts/lexend-500.woff2",
+        "static/fonts/lexend-600.woff2",
+        "static/home.js",
+        "static/img/hero.svg",
+        "static/img/squiggle.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "daylight",
+      "name": "Daylight",
+      "description": "A warm paper site under a night-sky hero, with serif accents.",
+      "version": 1,
+      "sha256": "96a3a2d464d9ded37483efb4a2fd425789fea8b31349d7db7d40580337e76af4",
+      "colors": [
+        "#f6f2ea",
+        "#17142b",
+        "#4a2fd0"
+      ],
+      "font": "Schibsted Grotesk",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/instrument-serif-400-italic.woff2",
+        "static/fonts/schibsted-grotesk-400.woff2",
+        "static/fonts/schibsted-grotesk-600.woff2",
+        "static/fonts/schibsted-grotesk-700.woff2",
+        "static/fonts/schibsted-grotesk-800.woff2",
+        "static/home.js",
+        "static/img/horizon.svg",
+        "static/img/stars.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "noir",
+      "name": "Noir",
+      "description": "A dark, dramatic site with huge headlines and one lime accent.",
+      "version": 1,
+      "sha256": "895c6455efb618a4d756a55b4b480c86c83a473e54a4c0ce23d3cd5aab4ba567",
+      "colors": [
+        "#0b0b0c",
+        "#f2f0ea",
+        "#d4ff3a"
+      ],
+      "font": "Archivo",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/archivo-700.woff2",
+        "static/fonts/archivo-800.woff2",
+        "static/fonts/inter-400.woff2",
+        "static/fonts/inter-500.woff2",
+        "static/fonts/inter-600.woff2",
+        "static/fonts/jetbrains-mono-400.woff2",
+        "static/home.js",
+        "static/img/grain.png",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "playground",
+      "name": "Playground",
+      "description": "A playful site in cream and candy colors with chunky buttons.",
+      "version": 1,
+      "sha256": "228cdca3ab45767a9b85b02dfb987607a941022c19ea9d599a309c2525666233",
+      "colors": [
+        "#fff8ee",
+        "#1e1b2e",
+        "#7b5cff"
+      ],
+      "font": "Bricolage Grotesque",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/bricolage-grotesque-700.woff2",
+        "static/fonts/bricolage-grotesque-800.woff2",
+        "static/fonts/dm-sans-400.woff2",
+        "static/fonts/dm-sans-500.woff2",
+        "static/fonts/dm-sans-700.woff2",
+        "static/home.js",
+        "static/img/hero-art.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "gazette",
+      "name": "Gazette",
+      "description": "A newspaper look: serif headlines, ruled columns and classified notices.",
+      "version": 1,
+      "sha256": "400a0b39677c3bf75667ff0a1606864f5e64dde64743cd471b3e37b3330840cb",
+      "colors": [
+        "#f4f1ea",
+        "#16130f",
+        "#8a1c1c"
+      ],
+      "font": "Fraunces",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/fraunces-400-italic.woff2",
+        "static/fonts/fraunces-400.woff2",
+        "static/fonts/fraunces-700.woff2",
+        "static/fonts/ibm-plex-mono-400.woff2",
+        "static/fonts/ibm-plex-mono-500.woff2",
+        "static/fonts/inter-400.woff2",
+        "static/home.js",
+        "static/img/cover.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "voyage",
+      "name": "Voyage",
+      "description": "An elegant site in midnight navy and gold with a serif hero.",
+      "version": 1,
+      "sha256": "6595a6d55fa5e08fd7ca929e0248dbb3dcde1d47f2c09e26b4dd7fbf7de3a184",
+      "colors": [
+        "#f7f3ec",
+        "#1a2331",
+        "#c9a86a"
+      ],
+      "font": "Cormorant Garamond",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/cormorant-garamond-500-italic.woff2",
+        "static/fonts/cormorant-garamond-500.woff2",
+        "static/fonts/manrope-400.woff2",
+        "static/fonts/manrope-600.woff2",
+        "static/fonts/manrope-700.woff2",
+        "static/home.js",
+        "static/img/compass.svg",
+        "static/img/dusk.svg",
+        "static/img/pin.svg",
+        "static/img/search.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "local",
+      "name": "Local",
+      "description": "An app-like site in orange and deep blue, built for phones first.",
+      "version": 1,
+      "sha256": "7e320423dc4a74ac39b1cf8e575b5733a6137329fad665b4925f161a46a13818",
+      "colors": [
+        "#f5f4f1",
+        "#1f2937",
+        "#ff6a13"
+      ],
+      "font": "Outfit",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/outfit-400.woff2",
+        "static/fonts/outfit-500.woff2",
+        "static/fonts/outfit-600.woff2",
+        "static/fonts/outfit-700.woff2",
+        "static/fonts/outfit-800.woff2",
+        "static/home.js",
+        "static/img/bag.svg",
+        "static/img/hero-art.svg",
+        "static/img/pin.svg",
+        "static/img/search.svg",
+        "static/img/team.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "nebula",
+      "name": "Nebula",
+      "description": "A dark site under a starfield, with glowing violet and cyan accents.",
+      "version": 1,
+      "sha256": "ac4455906f2b65a392f91b1917b6d998c941026219496660249665f346050ff8",
+      "colors": [
+        "#070816",
+        "#ecedff",
+        "#7c3aed"
+      ],
+      "font": "Sora",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/inter-400.woff2",
+        "static/fonts/inter-500.woff2",
+        "static/fonts/inter-600.woff2",
+        "static/fonts/sora-600.woff2",
+        "static/fonts/sora-700.woff2",
+        "static/fonts/sora-800.woff2",
+        "static/home.js",
+        "static/img/orbit.svg",
+        "static/img/pin.svg",
+        "static/img/search.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "momentum",
+      "name": "Momentum",
+      "description": "An energetic site in cobalt and tangerine with bold geometric shapes.",
+      "version": 1,
+      "sha256": "202ec7fcea1be38245a5d9329dee9af06b98e95d1e0f504eeb20396754c619c6",
+      "colors": [
+        "#f3eee6",
+        "#0e1430",
+        "#1442d6"
+      ],
+      "font": "Manrope",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/inter-400.woff2",
+        "static/fonts/inter-600.woff2",
+        "static/fonts/inter-700.woff2",
+        "static/fonts/manrope-800.woff2",
+        "static/home.js",
+        "static/img/hero-art.svg",
+        "static/img/mark.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "console",
+      "name": "Console",
+      "description": "A retro terminal: amber text on black with pixel headlines.",
+      "version": 1,
+      "sha256": "2fccf88404c9bdcf35aceff860964c312c9578ba0df6b21481fac713ee7641ef",
+      "colors": [
+        "#140e06",
+        "#ffb000",
+        "#7cff9b"
+      ],
+      "font": "IBM Plex Mono",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/ibm-plex-mono-400.woff2",
+        "static/fonts/ibm-plex-mono-600.woff2",
+        "static/fonts/ibm-plex-mono-700.woff2",
+        "static/fonts/vt323-400.woff2",
+        "static/home.js",
+        "static/img/mark.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "ma",
+      "name": "Ma",
+      "description": "A quiet, spacious site on washi paper with ink and vermilion.",
+      "version": 1,
+      "sha256": "a427708be0e5012a0e884b755fa03017a10eae8932b5f1986eac07fc354660a0",
+      "colors": [
+        "#f5f2ea",
+        "#1c1c1c",
+        "#d0451b"
+      ],
+      "font": "Shippori Mincho",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/shippori-mincho-400.woff2",
+        "static/fonts/shippori-mincho-500.woff2",
+        "static/fonts/shippori-mincho-600.woff2",
+        "static/fonts/zen-kaku-gothic-new-400.woff2",
+        "static/fonts/zen-kaku-gothic-new-500.woff2",
+        "static/fonts/zen-kaku-gothic-new-700.woff2",
+        "static/home.js",
+        "static/img/enso.svg",
+        "static/img/washi.png",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "groove",
+      "name": "Groove",
+      "description": "A seventies look in cream, mustard and rust, with ticket-stub roles.",
+      "version": 1,
+      "sha256": "b5401e699ac1a6693a982077ec77341ded46c7c01a1b9b124d9665ee15c614c2",
+      "colors": [
+        "#f6ebd9",
+        "#3b2416",
+        "#d9622b"
+      ],
+      "font": "Shrikhand",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/dm-sans-400.woff2",
+        "static/fonts/dm-sans-600.woff2",
+        "static/fonts/dm-sans-700.woff2",
+        "static/fonts/fraunces-600-italic.woff2",
+        "static/fonts/fraunces-800.woff2",
+        "static/fonts/shrikhand-400.woff2",
+        "static/home.js",
+        "static/img/grain.png",
+        "static/img/mark-light.svg",
+        "static/img/mark.svg",
+        "static/img/pin.svg",
+        "static/img/rainbow.svg",
+        "static/img/search.svg",
+        "static/img/squiggle.svg",
+        "static/img/stripes.svg",
+        "static/img/wave.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "bento",
+      "name": "Bento",
+      "description": "Rounded white tiles on soft grey, with a green accent.",
+      "version": 1,
+      "sha256": "529079abc4d4c16d15274378c5fe364529ea4288f35f7c12fc73c9d300ce7b41",
+      "colors": [
+        "#f5f5f7",
+        "#1d1d1f",
+        "#00875a"
+      ],
+      "font": "Inter Tight",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/inter-400.woff2",
+        "static/fonts/inter-500.woff2",
+        "static/fonts/inter-600.woff2",
+        "static/fonts/inter-tight-700.woff2",
+        "static/fonts/inter-tight-800.woff2",
+        "static/home.js",
+        "static/img/hero-art.svg",
+        "static/img/mark.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "concierge",
+      "name": "Concierge",
+      "description": "A friendly chat-style site in lavender with a violet gradient.",
+      "version": 1,
+      "sha256": "26f7b55880cba77a418a4943127acc07eea7596fe67c879d058a48cd48bb5169",
+      "colors": [
+        "#f7f5ff",
+        "#2b1b3d",
+        "#6d3bff"
+      ],
+      "font": "Plus Jakarta Sans",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/plus-jakarta-sans-400.woff2",
+        "static/fonts/plus-jakarta-sans-600.woff2",
+        "static/fonts/plus-jakarta-sans-700.woff2",
+        "static/fonts/plus-jakarta-sans-800.woff2",
+        "static/home.js",
+        "static/img/mark.svg",
+        "static/img/orb.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "swipe",
+      "name": "Swipe",
+      "description": "A loud sticker look in blue, pink and lemon with thick outlines.",
+      "version": 1,
+      "sha256": "53a2d6ae81f1344b80a6a60d107788ba18fd387aeffe6d0454ff454cbeacb1fe",
+      "colors": [
+        "#ffffff",
+        "#0b0b0f",
+        "#2f5bff"
+      ],
+      "font": "Syne",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/inter-400.woff2",
+        "static/fonts/inter-500.woff2",
+        "static/fonts/inter-700.woff2",
+        "static/fonts/space-grotesk-600.woff2",
+        "static/fonts/space-grotesk-700.woff2",
+        "static/fonts/syne-800.woff2",
+        "static/home.js",
+        "static/img/burst-light.svg",
+        "static/img/burst.svg",
+        "static/img/hero-art.svg",
+        "static/img/pin.svg",
+        "static/img/search.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "scrapbook",
+      "name": "Scrapbook",
+      "description": "A handmade look on kraft paper, with pinned cards and handwriting.",
+      "version": 1,
+      "sha256": "7de88ae3c70bc37f0657264b642ec5766fc8f36560715cba37d7eb2d796f37d0",
+      "colors": [
+        "#d9c3a0",
+        "#2d2a26",
+        "#e0412f"
+      ],
+      "font": "Caveat",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/caveat-700.woff2",
+        "static/fonts/courier-prime-400.woff2",
+        "static/fonts/courier-prime-700.woff2",
+        "static/fonts/karla-400.woff2",
+        "static/fonts/karla-700.woff2",
+        "static/fonts/karla-800.woff2",
+        "static/home.js",
+        "static/img/grain.svg",
+        "static/img/hero-art.svg",
+        "static/img/stamp.svg",
+        "static/img/tear-ink.svg",
+        "static/img/tear-paper.svg",
+        "static/img/uline.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "isometric",
+      "name": "Isometric",
+      "description": "A soft mint site with clay cards and an isometric campus scene.",
+      "version": 1,
+      "sha256": "51b71fa8963abda6ebe240d87d807347f8ea102d2946484fbfd5b9f5248ca131",
+      "colors": [
+        "#e8f6f3",
+        "#1e293b",
+        "#1f9e89"
+      ],
+      "font": "Lexend",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/inter-400.woff2",
+        "static/fonts/inter-500.woff2",
+        "static/fonts/inter-600.woff2",
+        "static/fonts/lexend-500.woff2",
+        "static/fonts/lexend-600.woff2",
+        "static/fonts/lexend-700.woff2",
+        "static/home.js",
+        "static/img/cube.svg",
+        "static/img/hero-art.svg",
+        "static/img/pin.svg",
+        "static/img/roofline.svg",
+        "static/img/search.svg",
+        "static/site.css"
+      ]
+    },
+    {
+      "id": "workspace",
+      "name": "Workspace",
+      "description": "A document-workspace look: a sidebar of pages, properties and rows.",
+      "version": 1,
+      "sha256": "3234de2c2144eb0703add6cd3e66642ed5537adf4315aa326aa472ae52ac8bef",
+      "colors": [
+        "#fbfbfa",
+        "#37352f",
+        "#1f6fc5"
+      ],
+      "font": "Source Serif 4",
+      "files": [
+        "index.html",
+        "job.html",
+        "layout.html",
+        "package.json",
+        "static/fonts/inter-400.woff2",
+        "static/fonts/inter-500.woff2",
+        "static/fonts/inter-600.woff2",
+        "static/fonts/inter-700.woff2",
+        "static/fonts/source-serif-4-700.woff2",
+        "static/home.js",
+        "static/img/arrow.svg",
+        "static/img/cover.svg",
+        "static/img/doc.svg",
+        "static/img/mark.svg",
+        "static/img/pin.svg",
+        "static/img/search.svg",
+        "static/img/team.svg",
+        "static/site.css"
+      ]
+    }
+  ]
+}

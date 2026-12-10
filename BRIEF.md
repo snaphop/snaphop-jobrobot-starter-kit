@@ -14,7 +14,7 @@ The product generates the pages that show jobs: the listing at `/jobs/`, the pag
 jobs by location and category, the search, the apply form and its confirmation. You do **not** build those. You
 build the frame they are shown in, and any pages of your own.
 
-The package has three parts.
+The package has three parts, and a fourth if you design the job page.
 
 1. **`package.json`**, the manifest. At minimum:
 
@@ -29,6 +29,9 @@ The package has three parts.
    home page at `/`; `about/index.html` is `/about/`. A content page is a complete HTML document with its own header
    and footer, and it may use JavaScript within the limits below.
 
+4. **`job.html`**, optional: the inside of each open role's page in your own markup, with slots where the product
+   puts the role. It is HTML and CSS only, like the layout, and the layout still frames it.
+
 Everything else is assets: stylesheets, images and fonts, referenced by relative or root-relative path.
 
 ## The layout
@@ -41,8 +44,8 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
   |---|---|---|
   | `{{head}}` | once, on its own line inside `<head>`, after your own links | the page's description and structured data (not its `<title>`: that is yours, below), and on the listing the search's small script and style, which keep the listing out of sight while a search in the address loads |
   | `{{content}}` | once, on its own line inside `<body>`, where the page goes | the listing, the job, the form |
-  | `{{title}}` | in `<title>`, which the layout must have, and anywhere else | the page's title, written as below |
-  | `{{company}}` | anywhere, as often as wanted | the employer's name |
+  | `{{title}}` | in `<title>`, which the layout must have, and anywhere else text goes: in an element's text, or in a `title`, `alt`, `aria-label` or `content` attribute. Not in a link, a style, a class, an attribute's name or a comment | the page's title, written as below |
+  | `{{company}}` | wherever `{{title}}` may stand, as often as wanted | the employer's name |
   | `{{base}}` | optional; only at the start of an `<a href>` or a `content` attribute, followed by nothing or by `/`, `?` or `#` | the site's public address, such as `https://careers.acme.com` or `https://acme.com/careers`, with no slash at the end |
 
   The `<title>` the layout must have is written exactly this way:
@@ -83,12 +86,72 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
 - Style the generated markup. It uses plain elements. The listing is `<main>` with an `<h1>`, then the search's own
   `<div data-snaphop-jobsearch>`, holding a `<p>` with the count, a `<nav aria-label="Browse jobs">` of `<section>`s,
   and `<div id="jobs">` with one `<article>` per job -- an `<h2>` with the link, a paragraph for each fact and a
-  `<time>` -- then a `<nav aria-label="Job pages">`. When a visitor searches, the search draws its results in that
-  `<div>` in its own design. A job page is `<main>` with a back link, an `<h1>`, the company, a paragraph for each fact
+  `<time>` -- then a `<nav aria-label="Job pages">`. Where the site has a talent community, a
+  `<p class="talent-community">` with its link follows that `<div>`, outside it. When a visitor searches, the search
+  draws its results in that `<div>` in its own design. A job page is `<main>` with a back link, an `<h1>`, the company, a paragraph for each fact
   as `<strong>` and its value, the description, a `<section>` of what the role requires, `<a class="button">` to apply,
-  a `<section class="share">` of share links, and a link to its Markdown. The apply form is a
+  a `<section class="share">` of share links, and a link to its Markdown; to draw it in your own markup instead, add
+  `job.html` (below). The apply form is a
   `<form>` with `<label>`s, `<fieldset>`s, inputs and a `<button type="submit">`, with `#form-errors` and
   `[role="alert"]` for errors. The starter's stylesheet covers all of it under the comment *Generated pages*.
+
+## The job page
+
+`job.html`, at the root beside `layout.html`, is optional. With it, every open role's page at `/jobs/<id>.html` is
+drawn from your markup, inside the layout. Without it, the product draws the page described above. A closed role's
+page always keeps the product's own markup. The starter's `job.html` reproduces the product's page and adds the
+application form below Apply, so restyle a copy of it.
+
+- It is a fragment, not a document: what `{{content}}` holds on a job page. No `<!doctype>`, `<html>`, `<head>`,
+  `<body>`, `<title>` or `<meta>`; the layout and `{{head}}` bring those.
+- It holds exactly one `<main>` and exactly one `<h1>`, with `{{job.title}}` in the `<h1>`. Every `{{job.…}}` slot sits
+  inside the `<main>`.
+- The layout's rules apply unchanged: no JavaScript, no event handlers, forms, frames or `<template>`, links only
+  root-relative, `https:`, `mailto:`, `tel:` or `#`, and stylesheets, images and fonts only from the package. The
+  layout's `{{title}}`, `{{company}}` and `{{base}}` work here too.
+- The slots are fixed and filled once. A role whose title happens to contain `{{job.apply}}` shows that text; it fills
+  nothing.
+
+  | Slot | What it becomes | How often |
+  |---|---|---|
+  | `{{job.title}}` | the role's title, as text | at least once, inside the `<h1>` |
+  | `{{job.company}}` | the company the role names, as text | at least once |
+  | `{{job.places}}` | the role's places, joined as the listing writes them, as text | at least once |
+  | `{{job.posted}}` | the date it was posted, in the site's time zone and language, as text | any |
+  | `{{job.fact:KEY}}` | one classification's value, such as `{{job.fact:type}}`; empty when the role has none | any |
+  | `{{job.applyUrl}}` | the role's address on the apply hostname | any, only at the start of an `<a href>` |
+  | `{{job.facts}}` | every fact the role states, as a `<dl class="facts">`, each date in a `<time>` | exactly once |
+  | `{{job.summary}}` | the summary `<section>`, where the role has one | at most once |
+  | `{{job.description}}` | the role's description, as the HTML its feed gave | exactly once |
+  | `{{job.requirements}}` | the `<section>` of what the role requires | exactly once |
+  | `{{job.apply}}` | the Apply link, `<a class="button">` | exactly once |
+  | `{{job.applyForm}}` | the application form on the page, in a `<section class="apply-form" id="apply">` (below) | at most once, after `{{job.apply}}` |
+  | `{{job.accommodation}}` | where to ask for an accommodation, `<p class="accommodation">`, or nothing | exactly once |
+  | `{{job.share}}` | the `<section class="share">` of share links | exactly once, after `{{job.apply}}` |
+  | `{{job.related}}` | the related roles' `<section>`, or nothing | exactly once, after `{{job.description}}` |
+  | `{{job.back}}` | the listing's address | at least once, only at the start of an `<a href>` |
+  | `{{job.markdown}}` | the role's Markdown | at least once, only at the start of an `<a href>` |
+
+- A text slot stands in text, or in a `title`, `alt` or `aria-label` attribute, never in a link, a `src` or a style.
+- An address slot begins an `<a href>`, followed by nothing, by `?` or by `#`: `<a href="{{job.applyUrl}}?source=hero">`.
+- A slot that becomes markup stands on its own line inside a block such as `<main>`, `<div>`, `<section>` or
+  `<article>`, never inside a `<p>`, a heading or a link.
+- `{{job.applyForm}}` puts the application form on the role's page. It becomes a `<section class="apply-form"
+  id="apply">` holding an `<h2>`, the form in an `<iframe>` and a `<p>` with an "Apply on our application page" link
+  (`<a class="button">`). The frame stays hidden until the form says it's ready; then the link is hidden and Apply
+  scrolls to the form. If the form never loads, the frame is removed and the link stays. Style the section, the
+  `iframe` and the link in your stylesheet; the form inside the frame uses your layout's stylesheet too.
+  - The form is framed only where the site's address may embed it: a site on its SnapHop address, or on its own domain
+    with its own apply hostname beside it. Elsewhere, and in the preview, the section holds the link alone, so design
+    it to look right either way.
+  - The accessibility check then judges the form inside the frame, at both widths, and the package can't be activated
+    until it passes.
+- A classification key that no role of the site's feed states gives an empty `{{job.fact:KEY}}`. The upload and the
+  site package tool warn about one, without refusing the package; give the tool the site's `jobs/full.json` with
+  `--feed` to check against the site's own roles.
+- Don't draw a job page of your own in a content page from `jobs/full.json`. Search engines, the sitemap, job alerts and
+  share links all lead to `/jobs/<id>.html`, so a second page in another design is one most candidates never see. Link
+  your own search and cards to each role's `url` in `jobs/full.json`.
 
 ## Content pages
 
@@ -96,7 +159,9 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
 - Repeat the header and footer from the layout. Links may be root-relative, `/about/`, which publication writes
   relative to the page, or relative, `../about/`.
 - JavaScript is allowed, with limits: no event-handler attributes, no `javascript:` links, and every `<script src>`,
-  `<iframe src>` and `<form action>` must name a file in the package or a host the manifest declares. An inline
+  `<iframe src>` and `<form action>` must name a file in the package or a host the manifest declares. One form
+  action more is allowed: a search box may send `term` and `locations` to the listing, as
+  `<form action="/jobs/" method="get">`. An inline
   `<script>` runs only if the manifest says `"allowInlineScripts": true`, and the employer sees that at activation.
   None of `<object>`, `<embed>`, `<base>`, `<meta http-equiv>`, `srcdoc`.
 - A script's addresses are not rewritten. One built from the root, `fetch("/jobs/full.json")`, leaves the site when
@@ -126,7 +191,8 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
   declared media host, and a video's `poster` an image in the package or a host declared under `images`. A looping
   video that plays by itself needs a control that pauses it (WCAG 2.2.2), and should not play for a visitor who asks
   for reduced motion.
-- A content page may show a job's application form in a frame, as a job page of your own might. Frame
+- A content page may show a job's application form in a frame. A role's own page does this with `{{job.applyForm}}`
+  in `job.html` instead, with no script or declaration of yours (see "The job page"). Frame
   the job's `applyUrl` from `jobs/full.json` with `?embed=1` added, declare the apply hostname under `frames` in
   `package.json`, and give the frame a `title`:
 
@@ -135,14 +201,96 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
   ```
 
   The form inside is drawn with your layout's head, so your stylesheet styles it: target `body[data-apply-embed]`
-  and `#application-form`. It tells the page three things by `postMessage`, each `{type: "snaphop-apply", event}`:
-  `ready`, `height` with the number of pixels to size the frame to, and `focus` with the offset to scroll to when it
-  moves focus to a field. Listen only to messages whose `origin` is the apply hostname's, and if no `ready` arrives
+  and `#application-form`. It tells the page four things by `postMessage`, each `{type: "snaphop-apply", event}`:
+  `ready`, `height` with the number of pixels to size the frame to, `focus` with the offset to scroll to when it
+  moves focus to a field, and `submitted` with the job's `jobId` once the application is received (`null` for the
+  general application). Listen only to messages whose `origin` is the apply hostname's, and if no `ready` arrives
   within a few seconds, replace the frame with a link to the `applyUrl`: that is what a site whose addresses cannot
   frame it looks like -- an own career domain whose apply flow stays on the SnapHop address, or the employer's website
-  under a path until they ask for it. The page never sees what the candidate types.
-- No product data is available in a content page. There is no slot, no jobs feed and no company name; write the
-  name out.
+  under a path until they ask for it. The page never sees what the candidate types, nor the receipt or follow code,
+  which stay in the frame for the candidate to copy.
+
+  This script does all four. Save it in the package, for example as `js/apply-frame.js`, and load it with `defer`
+  from the page that holds the frame:
+
+  ```js
+  const frame = document.querySelector("#apply");
+  const applyOrigin = new URL(frame.src).origin;
+  let ready = false;
+  addEventListener("message", event => {
+    if (event.origin !== applyOrigin || event.source !== frame.contentWindow) return;
+    const message = event.data;
+    if (!message || message.type !== "snaphop-apply") return;
+    if (message.event === "ready") ready = true;
+    if (message.event === "height" && Number.isFinite(message.height)) frame.style.height = `${message.height}px`;
+    if (message.event === "focus" && Number.isFinite(message.top)) {
+      scrollTo({top: frame.getBoundingClientRect().top + scrollY + message.top - 80});
+    }
+    if (message.event === "submitted") {
+      // Tag Manager: trigger on the custom event job_application_submitted, and send it as a GA4 event.
+      (window.dataLayer = window.dataLayer || []).push({event: "job_application_submitted", job_id: message.jobId});
+    }
+  });
+  setTimeout(() => {
+    if (ready) return;
+    const address = new URL(frame.src);
+    address.searchParams.delete("embed");
+    frame.replaceWith(Object.assign(document.createElement("a"), {href: address.href, textContent: "Apply for this job"}));
+  }, 5000);
+  ```
+
+  A site with Google Analytics and no Tag Manager sends the event with
+  `gtag("event", "job_application_submitted", {job_id: message.jobId})` in place of the `dataLayer` line. Either way,
+  the analytics are the employer's, under the employer's own consent banner: declare their hosts as above, and count
+  nothing before the visitor agrees.
+- A content page has two kinds of slot, and no other product data: no jobs feed is written into it.
+  - `{{company}}` becomes the site's company name. Writing the name out still works.
+  - `{{words.KEY}}` becomes a word or sentence the employer can change without editing the package. Declare each in
+    `package.json` with the text it shows until they do, at most 12:
+
+    ```json
+    { "schemaVersion": 1, "name": "Acme careers site by Your Agency, v1.0",
+      "words": { "headline": "Find your next role", "intro": "Search our open roles and apply in minutes." } }
+    ```
+
+    A key is lower-case letters and digits, starting with a letter. The text is plain, on one line, at most 300
+    characters. The employer sets their own on the Site package page.
+  - Both are filled with escaped text, so they may stand only where text does: in an element's text, the `<title>`
+    included, and in a `content`, `alt`, `title` or `aria-label` attribute whose value is in quotes. One in a
+    script, a style, a template, a comment, an address, any other attribute or a value without quotes is refused, and
+    so is a word `package.json` does not declare.
+
+## Counting applications
+
+To count applications in the employer's analytics, name one JavaScript file of the package as its tracking script.
+Usually that file loads Google Tag Manager:
+
+```json
+{
+  "schemaVersion": 1,
+  "name": "Acme careers site by Your Agency, v1.0",
+  "trackingScript": "js/tracking.js",
+  "hosts": {
+    "scripts": ["https://www.googletagmanager.com"],
+    "connections": ["https://www.google-analytics.com", "https://*.analytics.google.com"]
+  }
+}
+```
+
+- The site then gets a thank-you page at `/applied.html`, drawn in your layout. It says the application was received
+  and links to the jobs. After a candidate applies, the confirmation links to it with "Back to ‹company› careers".
+- The page runs `/js/applied.js`, which is the product's, then your tracking script, under your package's policy. A
+  host your script reaches has to be declared under `hosts`, and an inline script runs only with
+  `"allowInlineScripts": true`. The employer sees the script and the hosts when they activate the package.
+- `/js/applied.js` pushes `{event: "job_application_submitted", job_id}` to `window.dataLayer` before your script
+  runs. `job_id` is the job's public ID, and there is none for a general application. In Tag Manager, trigger the
+  conversion on that custom event.
+- The page holds nothing about the candidate or the application, and there is nothing to read in its address but the
+  job ID. Don't look for an email or a receipt there.
+- Only candidates who follow the link reach the page, so it counts fewer applications than were made. A form framed
+  in a page of your own shows no link.
+- The file must be a `.js` file in the package, named by its path from the package root. With a tracking script,
+  your package cannot hold `applied.html` or `js/applied.js`. Content pages may load the same script.
 
 ## Privacy wording for the assistant
 
@@ -188,7 +336,9 @@ words go. Give them this paragraph to adapt:
   `/jobs/`, `/assets/`, `/page/`, `/apply/`, `/api/` and `/sitemaps/` (anything under them), and `/sitemap.xml`,
   `/robots.txt`, `/llms.txt`, `/llms-full.txt`, `/manifest.json`, `/index.md`, `/404.html` (the site's "Page not
   found" page, drawn in your layout), `/page-views.html` (what a site that counts its page views counts, and the way
-  for a visitor to object, drawn in your layout and published only while the site counts them), and any root file named as 32
+  for a visitor to object, drawn in your layout and published only while the site counts them), `/js/beacon.js`
+  (the script that counts them; the rest of `js/` is yours), `/applied.html` and `/js/applied.js` when the package
+  names a tracking script (see Counting applications), and any root file named as 32
   hexadecimal characters and `.txt`, which is where a site's IndexNow key goes. Bundlers default to `assets/`; use
   `static/` instead.
 - CSS is parsed. `url()` and `@import` must name files in the package, relative to the stylesheet. A `url()`,

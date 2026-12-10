@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} | {{company}}</title>
+<link rel="stylesheet" href="/static/site.css">
+{{head}}
+</head>
+<body>
+<a class="skip" href="#page-content">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><b>{{company}}</b> <span>Careers</span></a>
+    <nav class="nav" aria-label="Site">
+      <ul>
+        <li><a href="/jobs/locations/">Locations</a></li>
+        <li><a href="/jobs/categories/">Teams</a></li>
+        <li><a href="/jobs/types/">Job types</a></li>
+        <li><a class="btn btn-ink" href="/jobs/">Search jobs</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="container page" id="page-content">
+{{content}}
+</div>
+<footer class="footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="/"><b>{{company}}</b> <span>Careers</span></a>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Find work</h2>
+        <ul>
+          <li><a href="/jobs/">Search jobs</a></li>
+          <li><a href="/jobs/locations/">Jobs by location</a></li>
+          <li><a href="/jobs/categories/">Jobs by team</a></li>
+          <li><a href="/jobs/types/">Jobs by type</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="f-bottom">
+      <span>{{company}}</span>
+      <a href="/">Careers home</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

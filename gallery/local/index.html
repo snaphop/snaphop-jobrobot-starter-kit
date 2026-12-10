@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Careers at {{company}}</title>
+<meta name="description" content="Open roles at {{company}}. Search jobs and apply online.">
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/home.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#page-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="12" fill="#FF6A13"/><path d="M20 7.5c-6 0-10.5 4.6-10.5 10.4C9.5 25.4 20 33 20 33s10.5-7.6 10.5-15.1C30.5 12.1 26 7.5 20 7.5z" fill="#1F2937"/><circle cx="20" cy="17.5" r="4" fill="#FF6A13"/></svg><b>{{company}}</b> <span>jobs</span></a>
+    <nav class="nav" aria-label="Site">
+      <ul>
+        <li><a href="/"><span class="tab-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a></li>
+        <li><a class="nav-jobs" href="/jobs/"><span class="tab-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Jobs</a></li>
+        <li><a href="/jobs/locations/"><span class="tab-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Locations</a></li>
+        <li><a href="/jobs/categories/"><span class="tab-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a6 6 0 0 1 4 6.5"/></svg></span>Teams</a></li>
+        <li><a href="/jobs/types/"><span class="tab-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Types</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="container home" id="page-content">
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-art" src="/static/img/hero-art.svg" alt="" width="300" height="220">
+  <p class="hero-greet"><span class="dot" aria-hidden="true"></span><span>Careers</span> <span data-open-roles hidden></span></p>
+  <h1 id="hero-title">{{words.headline}}</h1>
+  <p class="hero-sub">{{words.intro}}</p>
+  <form class="hsearch" action="/jobs/" method="get" role="search" aria-label="Search jobs">
+    <div class="hfield hfield--term">
+      <label for="hero-term">Job title or keyword</label>
+      <input id="hero-term" name="term" type="search" autocomplete="off">
+    </div>
+    <div class="hfield hfield--place">
+      <label for="hero-place">City or state</label>
+      <input id="hero-place" name="locations" type="search" autocomplete="off">
+    </div>
+    <button class="btn btn-primary" type="submit">Search jobs</button>
+  </form>
+  <p class="quick"><a class="chip" href="/jobs/">See all open roles</a></p>
+</section>
+
+<section class="sec" aria-labelledby="latest-title" data-latest-section hidden>
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow">Just posted</p>
+      <h2 id="latest-title">Latest roles</h2>
+    </div>
+    <p><a class="link-btn" href="/jobs/">See all open roles</a></p>
+  </div>
+  <ul class="role-cards" data-latest-roles></ul>
+</section>
+
+<section class="sec" aria-labelledby="teams-title" data-teams-section hidden>
+  <div class="sec-head">
+    <div>
+      <p class="eyebrow">Teams</p>
+      <h2 id="teams-title">Browse by team</h2>
+    </div>
+  </div>
+  <ul class="team-cards" data-teams></ul>
+</section>
+
+<section class="sec" aria-labelledby="browse-title">
+  <div class="browse-band">
+    <p class="eyebrow">Job search</p>
+    <h2 id="browse-title">More ways to browse</h2>
+    <ul class="browse-links">
+      <li><a href="/jobs/locations/">Jobs by location</a></li>
+      <li><a href="/jobs/categories/">Jobs by team</a></li>
+      <li><a href="/jobs/types/">Jobs by type</a></li>
+    </ul>
+    <p><a class="btn btn-primary" href="/jobs/">Search jobs</a></p>
+  </div>
+</section>
+</main>
+</div>
+<footer class="footer">
+  <div class="footer-card">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="/"><b>{{company}}</b> <span>jobs</span></a>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Find work</h2>
+        <ul>
+          <li><a href="/jobs/">Search jobs</a></li>
+          <li><a href="/jobs/locations/">Jobs by location</a></li>
+          <li><a href="/jobs/categories/">Jobs by team</a></li>
+          <li><a href="/jobs/types/">Jobs by type</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="f-bottom">
+      <span>{{company}}</span>
+      <a href="/">Careers home</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

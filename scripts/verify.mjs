@@ -109,10 +109,11 @@ function installGate(path) {
   const first = tool(path, "check", join(kit, "starter"), "--json");
   const report = JSON.parse(first.stdout);
   if (report.accessibility) return;
-  const install = /cd (.+?) && npm ci && npx playwright install chromium/.exec(report.accessibilityNotRun ?? "");
+  const install = /cd (.+?) && npm ci && npx playwright install --no-remove chromium/.exec(report.accessibilityNotRun ?? "");
   if (!install) throw new Error(`the accessibility check did not run, and said no install command: ${first.stdout}`);
   // On a CI runner Playwright also installs the system libraries Chromium needs; on a person's machine that is theirs.
-  const chromium = ["npx", "playwright", "install", ...(process.env.CI ? ["--with-deps"] : []), "chromium"];
+  // --no-remove, as the tool says: an install otherwise deletes browsers other Playwright installations still use.
+  const chromium = ["npx", "playwright", "install", ...(process.env.CI ? ["--with-deps"] : []), "--no-remove", "chromium"];
   for (const command of [["npm", "ci"], chromium]) {
     const result = spawnSync(command[0], command.slice(1), {cwd: install[1], stdio: "inherit", shell: process.platform === "win32"});
     if (result.status !== 0) throw new Error(`${command.join(" ")} failed in ${install[1]}`);

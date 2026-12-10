@@ -1,0 +1,307 @@
+/* Console. A careers site as an amber terminal: IBM Plex Mono with VT323 pixel headlines on near-black,
+   prompts, bracketed buttons, dashed rules, double-line frames and rows that invert on hover.
+   Keep the selectors under "Generated pages": that markup is produced by the product and cannot be changed
+   from a package. */
+
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-mono-600.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/ibm-plex-mono-700.woff2") format("woff2"); }
+@font-face { font-family: "VT323"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/vt323-400.woff2") format("woff2"); }
+
+:root {
+  --bg: #140E06;
+  --bg2: #1A1209;
+  --bg3: #22180B;
+  --bg-deep: #0E0904;
+  --amber: #FFB000;
+  --amber-hi: #FFC640;
+  --amber2: #E0A23C;
+  --amber3: #B08238;
+  --line: rgba(255, 176, 0, 0.26);
+  --line2: rgba(255, 176, 0, 0.5);
+  --green: #7CFF9B;
+  --red: #FF8A70;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --pix: "VT323", "IBM Plex Mono", ui-monospace, monospace;
+  --pad: clamp(16px, 4vw, 40px);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; background: var(--bg); }
+body { margin: 0; font-family: var(--mono); font-size: 1rem; font-weight: 400; line-height: 1.65; color: var(--amber); background: var(--bg); }
+/* The screen's scan lines: still, and out of the way of every pointer. */
+body::after { content: ""; position: fixed; inset: 0; z-index: 150; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.14) 2px, rgba(0, 0, 0, 0.14) 3px); }
+::selection { background: var(--amber); color: var(--bg); }
+img, svg { max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--pix); font-weight: 400; line-height: 0.95; letter-spacing: 0.01em; overflow-wrap: anywhere; }
+h1 { font-size: 3rem; }
+h2 { font-size: 2.25rem; }
+h3 { font-size: 1.75rem; }
+a { color: var(--amber); text-underline-offset: 0.2em; }
+a:hover { color: var(--amber-hi); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+code { font-size: 1em; }
+[hidden] { display: none !important; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 200; background: var(--amber); color: var(--bg); padding: 10px 14px; text-decoration: none; font-weight: 600; }
+.skip:hover { color: var(--bg); }
+.skip:focus { top: 12px; }
+.container { width: 100%; max-width: 1240px; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
+.ok { color: var(--green); }
+.ps { color: var(--green); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 46px; padding: 8px 16px; border: 1px solid var(--amber); border-radius: 0; background: transparent; color: var(--amber); font-weight: 600; font-size: 0.9rem; line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; text-align: center; text-decoration: none; cursor: pointer; transition: background 0.15s, color 0.15s, box-shadow 0.15s; }
+.btn::before { content: "["; }
+.btn::after { content: "]"; }
+.btn:hover { background: var(--amber); color: var(--bg); box-shadow: 0 0 18px rgba(255, 176, 0, 0.45); }
+.btn-solid { background: var(--amber); color: var(--bg); }
+.btn-solid:hover { background: var(--amber-hi); color: var(--bg); }
+
+/* Header and footer, shared by the layout and the content pages */
+.site-header { background: var(--bg); border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: inline-grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 10px; min-height: 44px; text-decoration: none; color: var(--amber); max-width: 100%; }
+.brand:hover { color: var(--amber); }
+.brand::before { content: ""; grid-row: 1 / span 2; width: 38px; height: 36px; background: url("img/mark.svg") center / contain no-repeat; }
+.brand b { font-family: var(--pix); font-weight: 400; font-size: 2rem; line-height: 0.85; letter-spacing: 0.06em; text-transform: uppercase; overflow-wrap: anywhere; min-width: 0; }
+.brand span { grid-column: 2; font-size: 0.7rem; line-height: 1.3; letter-spacing: 0.12em; text-transform: lowercase; color: var(--amber2); }
+.brand span::before { content: "~/"; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.nav li:last-child { margin-left: 8px; }
+.nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--amber); text-decoration: none; text-transform: lowercase; font-size: 0.92rem; }
+.nav a:not(.btn)::before { content: "./"; color: var(--amber3); }
+.nav a:not(.btn):hover, .nav a[aria-current="page"] { background: var(--amber); color: var(--bg); }
+.nav a:not(.btn):hover::before, .nav a[aria-current="page"]::before { color: var(--bg); }
+.nav .btn { min-height: 44px; padding: 6px 12px; }
+
+.footer { background: var(--bg-deep); border-top: 4px double var(--amber3); padding-top: 56px; padding-bottom: 28px; font-size: 0.9rem; }
+.f-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+.f-grid h2 { font-family: var(--mono); font-size: 0.76rem; font-weight: 400; line-height: 1.4; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber2); margin-bottom: 10px; }
+.f-grid h2::before { content: "# "; color: var(--green); }
+.f-grid ul { list-style: none; margin: 0; padding: 0; }
+.f-grid li a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px; margin-left: -4px; color: var(--amber); text-decoration: none; }
+.f-grid li a:hover { background: var(--amber); color: var(--bg); }
+.f-bottom { margin-top: 44px; padding-top: 18px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; justify-content: space-between; color: var(--amber2); font-size: 0.8rem; overflow-wrap: anywhere; }
+.f-bottom .ok { font-weight: 600; }
+.f-bottom a { display: inline-flex; align-items: center; min-height: 44px; color: var(--amber); }
+
+.page { padding-top: clamp(28px, 5vw, 56px); padding-bottom: clamp(56px, 8vw, 96px); overflow-wrap: anywhere; }
+
+/* Generated pages: the listing, a job, the apply form. Their markup comes from the product, as BRIEF.md describes it. */
+.page main { max-width: 62rem; margin: 0 auto; }
+.page main > h1 { font-size: clamp(2.75rem, 7vw, 4.4rem); line-height: 0.88; text-shadow: 0 0 10px rgba(255, 176, 0, 0.38); }
+.page main > h1 + p { color: var(--amber2); margin-top: 0.9rem; }
+.page main p { margin: 0.75rem 0; }
+.page main h2 { margin: 2rem 0 0.6rem; font-size: 2rem; }
+.page main h3 { margin: 1.5rem 0 0.5rem; font-family: var(--mono); font-size: 0.92rem; font-weight: 700; line-height: 1.4; letter-spacing: 0; color: var(--green); }
+.page main h3::before { content: "## "; }
+/* The listing: inside the search's own element, the count, the ways to browse, then the jobs and their pages. */
+.page [data-snaphop-jobsearch] { margin-top: 1.5rem; }
+.page [data-snaphop-jobsearch] > p { color: var(--green); font-weight: 600; font-size: 0.92rem; margin-top: 0; }
+.page [data-snaphop-jobsearch] > p::before { content: "> "; }
+.page nav[aria-label="Browse jobs"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 12px; margin: 1.25rem 0 2rem; }
+.page nav[aria-label="Browse jobs"] section { background: var(--bg2); border: 1px solid var(--line2); padding: 14px 16px; }
+.page nav[aria-label="Browse jobs"] h2 { font-family: var(--mono); font-size: 0.74rem; font-weight: 400; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber2); margin: 0 0 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--line); }
+.page nav[aria-label="Browse jobs"] h2::before { content: "$ "; color: var(--green); }
+.page main nav[aria-label="Browse jobs"] ul { list-style: none; margin: 0 0 0.5rem; padding: 0; }
+.page main nav[aria-label="Browse jobs"] li { padding: 0.2rem 0; font-size: 0.9rem; color: var(--green); }
+.page nav[aria-label="Browse jobs"] a { font-weight: 600; text-decoration: none; }
+.page nav[aria-label="Browse jobs"] a:hover { background: var(--amber); color: var(--bg); }
+.page nav[aria-label="Browse jobs"] p { margin: 0.25rem 0 0; font-size: 0.85rem; }
+.page nav[aria-label="Browse jobs"] p a { color: var(--amber2); text-decoration: underline; }
+.page #jobs { counter-reset: job; }
+.page #jobs > article, .page main > article { counter-increment: job; position: relative; padding: 14px 16px; border: 4px double var(--amber3); border-width: 0 4px; border-bottom: 1px dashed var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.1rem; font-size: 0.9rem; transition: background 0.1s; }
+.page #jobs > article:first-of-type, .page main > article:first-of-type { border-top: 4px double var(--amber3); }
+.page #jobs > article:last-of-type, .page main > article:last-of-type { border-bottom: 4px double var(--amber3); }
+.page #jobs > article::before, .page main > article::before { content: "#" counter(job, decimal-leading-zero); color: var(--amber2); font-size: 0.8rem; }
+.page #jobs > article:hover, .page main > article:hover, .page #jobs > article:focus-within, .page main > article:focus-within { background: var(--amber); color: var(--bg); }
+.page article h2 { font-family: var(--mono); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; line-height: 1.3; margin: 0 0 0.25rem; }
+.page article h2 a { color: inherit; text-decoration: none; }
+.page article h2 a:hover { text-decoration: underline; }
+.page article p { margin: 0; color: var(--amber2); }
+.page article time { color: var(--amber2); font-size: 0.8rem; margin-top: 0.2rem; }
+.page article:hover::before, .page article:hover p, .page article:hover time, .page article:hover a, .page article:focus-within::before, .page article:focus-within p, .page article:focus-within time, .page article:focus-within a { color: var(--bg); }
+.page article a:focus-visible { outline-color: var(--bg); }
+.page nav[aria-label="Job pages"], .page main > nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; margin-top: 2rem; font-size: 0.9rem; color: var(--amber2); }
+.page main nav[aria-label="Job pages"] ul, .page main > nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.page nav[aria-label="Job pages"] a, .page main > nav:not([aria-label="Browse jobs"]) a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line2); background: var(--bg2); color: var(--amber); font-weight: 600; text-decoration: none; }
+.page nav[aria-label="Job pages"] a:hover, .page main > nav:not([aria-label="Browse jobs"]) a:hover { background: var(--amber); border-color: var(--amber); color: var(--bg); }
+.page nav[aria-label="Job pages"] [aria-current] { background: var(--amber); border-color: var(--amber); color: var(--bg); }
+.page .talent-community { margin-top: 2rem; padding: 16px 18px; border: 1px dashed var(--green); background: var(--bg2); }
+.page .talent-community::before { content: "> "; color: var(--green); }
+/* A job: back link, title, company, facts, description, requirements, apply, share links, its Markdown. */
+.page main > a:first-child, .page main > .job-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 0.75rem; font-size: 0.9rem; text-decoration: none; }
+.page main > a:first-child::before, .page main > .job-back::before { content: "cd .."; color: var(--green); margin-right: 1ch; }
+.page main > a:first-child:hover, .page main > .job-back:hover { text-decoration: underline; }
+.page main > section { margin: 2rem 0; }
+.page main > section > h2:first-child { margin-top: 0; font-family: var(--mono); font-size: 0.92rem; font-weight: 700; line-height: 1.4; letter-spacing: 0; color: var(--green); }
+.page main > section > h2:first-child::before { content: "## "; }
+.page main > section.share { padding-top: 1.25rem; border-top: 1px dashed var(--line); }
+.page main > section.share > ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; font-size: 0.9rem; }
+.page main > section.share button { margin: 0; padding: 0 12px; min-height: 44px; }
+/* job.html's {{job.facts}}: each fact a term and its value, a date in a <time>. */
+.page main > dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0; margin: 1.5rem 0; border: 1px solid var(--line2); background: var(--bg); }
+.page main > dl.facts dt { font-size: 0.7rem; line-height: 1.7; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber2); padding: 12px 12px 10px; border-top: 1px dashed var(--line); }
+.page main > dl.facts dd { margin: 0; font-weight: 600; font-size: 0.95rem; padding: 10px 12px; border-top: 1px dashed var(--line); min-width: 0; }
+.page main > dl.facts dt:first-of-type, .page main > dl.facts dt:first-of-type + dd { border-top: 0; }
+/* job.html's {{job.applyForm}}: the form in a frame, shown once it is ready, or the link beside it. */
+.page main > section.apply-form { padding: 14px; border: 1px dashed var(--line2); background: var(--bg); }
+.page main > section.apply-form > iframe:not([hidden]) { display: block; width: 100%; min-height: 24rem; border: 0; background: var(--bg2); }
+.page main > section.apply-form p { margin-bottom: 0; }
+.page main ul:not([class]), .page main ol:not([class]) { padding-left: 3ch; color: var(--amber2); }
+.page main ul:not([class]) { list-style: none; }
+.page main ul:not([class]) li, .page main ol:not([class]) li { margin-top: 0.4rem; }
+.page main ul:not([class]) li { position: relative; }
+.page main ul:not([class]) li::before { content: "--"; position: absolute; left: -3ch; color: var(--amber); }
+.page main nav ul:not([class]) li::before, .page main > section.share ul:not([class]) li::before { content: none; }
+.page main table { border-collapse: collapse; display: block; overflow-x: auto; }
+.page main > .button { display: flex; width: fit-content; margin-top: 1.25rem; }
+.page .accommodation { color: var(--amber2); font-size: 0.9rem; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 46px; background: var(--amber); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 0.9rem; line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; text-align: center; padding: 8px 16px; border: 1px solid var(--amber); transition: background 0.15s, box-shadow 0.15s; }
+.button::before { content: "["; }
+.button::after { content: "]"; }
+.button:hover { background: var(--amber-hi); color: var(--bg); box-shadow: 0 0 18px rgba(255, 176, 0, 0.45); }
+
+/* The job page drawn by job.html: a window, with its title bar */
+.page main.job-detail { max-width: 52rem; border: 1px solid var(--amber); border-radius: 12px; background: var(--bg2); box-shadow: 0 0 0 6px #0D0904, 0 0 60px rgba(255, 176, 0, 0.16); padding: 0 clamp(14px, 3.4vw, 34px) clamp(14px, 3.4vw, 30px); overflow: hidden; }
+.win-bar, .term-bar { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 6px 14px; border-bottom: 1px solid var(--line); background: rgba(255, 176, 0, 0.05); font-size: 0.8rem; color: var(--amber2); }
+.job-detail > .win-bar { margin: 0 calc(-1 * clamp(14px, 3.4vw, 34px)) 12px; }
+.dots { display: inline-flex; gap: 7px; flex: none; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--red); }
+.dots i:nth-child(2) { background: var(--amber); }
+.dots i:nth-child(3) { background: var(--green); }
+.win-name, .term-title { flex: 1; min-width: 0; padding-right: 47px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.page .job-detail .job-kicker { margin: 0.25rem 0 0.5rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+.job-detail .job-kicker::before { content: "./"; }
+.job-detail .job-kicker:empty { display: none; }
+.job-detail > h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); text-shadow: 0 0 10px rgba(255, 176, 0, 0.38); }
+.page main.job-detail > .job-meta { display: flex; flex-wrap: wrap; gap: 2px 2ch; margin: 0.75rem 0 0; color: var(--amber2); font-size: 0.92rem; }
+.job-meta__company { font-weight: 600; color: var(--amber); }
+.job-body { margin-top: 1.75rem; color: var(--amber2); }
+.job-body strong, .job-body b { color: var(--amber); font-weight: 600; }
+.page main.job-detail > .job-foot { margin: 1.75rem 0 0; padding-top: 1rem; border-top: 1px dashed var(--line); font-size: 0.85rem; }
+
+/* The apply form, rendered by the product's application script */
+.page form, body[data-apply-embed] form { background: var(--bg2); border: 1px solid var(--line2); padding: clamp(14px, 3vw, 28px); margin-top: 1.5rem; max-width: 44rem; }
+.page label, body[data-apply-embed] label { display: block; font-size: 0.76rem; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber2); margin: 1rem 0 0.4rem; }
+.page label::before, body[data-apply-embed] label::before { content: "> "; color: var(--green); }
+.page fieldset, body[data-apply-embed] fieldset { border: 1px dashed var(--line2); margin: 1rem 0; padding: 0.75rem 1rem 1rem; min-width: 0; }
+.page legend, body[data-apply-embed] legend { font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber2); padding: 0 0.5rem; }
+.page fieldset label, body[data-apply-embed] fieldset label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: var(--amber); margin: 0.25rem 1.25rem 0.25rem 0; }
+.page fieldset label::before, body[data-apply-embed] fieldset label::before { content: none; }
+/* An option or a consent sentence is read, not scanned: it keeps its own case. */
+.page fieldset label, body[data-apply-embed] fieldset label, .page label:has(input[type="checkbox"]), body[data-apply-embed] label:has(input[type="checkbox"]), .page label:has(input[type="radio"]), body[data-apply-embed] label:has(input[type="radio"]) { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
+.page input:not([type="radio"]):not([type="checkbox"]), .page select, .page textarea, body[data-apply-embed] input:not([type="radio"]):not([type="checkbox"]), body[data-apply-embed] select, body[data-apply-embed] textarea { width: 100%; max-width: 100%; min-height: 46px; font: inherit; color: var(--amber); caret-color: var(--amber); background: var(--bg); border: 1px solid var(--amber3); border-radius: 0; padding: 0.55rem 0.75rem; }
+.page input:not([type="radio"]):not([type="checkbox"]):focus, .page select:focus, .page textarea:focus, body[data-apply-embed] input:not([type="radio"]):not([type="checkbox"]):focus, body[data-apply-embed] select:focus, body[data-apply-embed] textarea:focus { border-color: var(--amber); outline: 2px solid var(--green); outline-offset: 1px; }
+.page input[type="radio"], .page input[type="checkbox"], body[data-apply-embed] input[type="radio"], body[data-apply-embed] input[type="checkbox"] { accent-color: var(--amber); width: 1.2rem; height: 1.2rem; flex: none; }
+.page textarea, body[data-apply-embed] textarea { min-height: 8rem; }
+.page input[aria-invalid="true"], .page select[aria-invalid="true"], .page textarea[aria-invalid="true"], body[data-apply-embed] input[aria-invalid="true"], body[data-apply-embed] select[aria-invalid="true"], body[data-apply-embed] textarea[aria-invalid="true"] { border-color: var(--red); }
+.page button, body[data-apply-embed] button { font: inherit; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em; text-transform: uppercase; min-height: 46px; background: var(--amber); color: var(--bg); border: 1px solid var(--amber); border-radius: 0; padding: 0 16px; margin: 1rem 0.5rem 0 0; cursor: pointer; }
+.page button::before, body[data-apply-embed] button::before { content: "[\00a0"; }
+.page button::after, body[data-apply-embed] button::after { content: "\00a0]"; }
+.page button:hover, body[data-apply-embed] button:hover { background: var(--amber-hi); }
+.page button[type="button"], body[data-apply-embed] button[type="button"] { background: transparent; color: var(--amber); border-color: var(--line2); }
+.page button[type="button"]:hover, body[data-apply-embed] button[type="button"]:hover { background: var(--bg3); border-color: var(--amber); }
+.page [role="alert"], body[data-apply-embed] [role="alert"] { color: var(--red); font-weight: 600; }
+#form-errors:not(:empty) { border: 1px dashed var(--red); background: var(--bg); padding: 0.75rem 1rem; }
+
+/* The form alone in a frame on a role's page: the page's body, with no header, footer or .page around it. */
+body[data-apply-embed] { background: var(--bg2); overflow-wrap: anywhere; }
+body[data-apply-embed] main { padding: 4px; }
+body[data-apply-embed] main > h1 { font-size: 2rem; margin: 0 0 0.75rem; }
+body[data-apply-embed] form { max-width: none; border: 0; padding: 8px; margin-top: 0; }
+body[data-apply-embed] p { margin: 0.75rem 0; }
+
+/* The home page */
+.hero { position: relative; padding-top: clamp(36px, 6vw, 80px); padding-bottom: clamp(56px, 8vw, 100px); background: radial-gradient(60% 50% at 75% 40%, rgba(255, 176, 0, 0.08), transparent 70%); }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
+.kicker { margin: 0 0 18px; font-size: 0.9rem; color: var(--amber2); }
+.hero h1 { font-size: clamp(3.4rem, 12vw, 6.4rem); line-height: 0.86; text-shadow: 0 0 10px rgba(255, 176, 0, 0.38); }
+.cursor { display: inline-block; width: 0.5em; height: 0.8em; margin-left: 0.12em; vertical-align: -0.04em; background: var(--amber); box-shadow: 0 0 12px rgba(255, 176, 0, 0.6); }
+.hero-lede { margin: 22px 0 0; max-width: 46ch; font-size: 1.04rem; color: var(--amber2); }
+.hero-all { margin: 28px 0 0; }
+.term { min-width: 0; border: 1px solid var(--line2); border-radius: 14px; background: linear-gradient(180deg, #1E150A, #170F07); box-shadow: 0 0 0 6px #0D0904, 0 0 0 7px var(--line), 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 176, 0, 0.08); overflow: hidden; }
+.search { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: clamp(16px, 3vw, 28px); }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 0.74rem; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber2); }
+.field label::before { content: "> "; color: var(--green); }
+.field input { width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; background: var(--bg); border: 1px solid var(--amber3); border-radius: 0; font-size: 1rem; color: var(--amber); caret-color: var(--amber); -webkit-appearance: none; appearance: none; }
+.field input:focus { border-color: var(--amber); outline: 2px solid var(--green); outline-offset: 1px; }
+.search .btn { justify-self: start; min-height: 48px; margin-top: 4px; }
+.term-status { display: flex; flex-wrap: wrap; margin: 0; background: var(--amber); color: var(--bg); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.term-status span { padding: 4px 12px; border-right: 1px solid rgba(20, 14, 6, 0.35); }
+.term-status span:last-child { border-right: 0; }
+
+.section { padding-top: clamp(56px, 9vw, 112px); padding-bottom: clamp(56px, 9vw, 112px); border-top: 1px dashed var(--line); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: clamp(24px, 4vw, 44px); }
+.sec-head p { margin: 0; }
+.cmdline { margin: 0 0 12px; font-size: 0.88rem; color: var(--amber2); overflow-wrap: anywhere; }
+.sec-head .cmdline { margin-bottom: 12px; }
+.sec-head h2, .browse-band h2 { font-size: clamp(2.5rem, 6vw, 4.4rem); line-height: 0.88; text-shadow: 0 0 10px rgba(255, 176, 0, 0.38); }
+
+.role-cards, .team-cards, .browse-links { list-style: none; margin: 0; padding: 0; }
+.frame { border: 4px double var(--amber3); }
+.role-cards { counter-reset: role; }
+.role-card { counter-increment: role; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 14px; align-items: baseline; padding: 14px 16px; border-bottom: 1px dashed var(--line); font-size: 0.9rem; transition: background 0.1s; }
+.role-card:last-child { border-bottom: 0; }
+.role-card::before { content: "#" counter(role, decimal-leading-zero); color: var(--amber2); font-size: 0.8rem; }
+.role-card__title { font-family: var(--mono); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+.role-card__title a { color: inherit; text-decoration: none; }
+.role-card__title a::after { content: ""; position: absolute; inset: 0; }
+.role-card__title a:focus-visible { outline: 0; }
+.role-card__title a:focus-visible::after { outline: 2px solid var(--green); outline-offset: -2px; }
+.role-card__facts { margin: 0; color: var(--amber2); }
+.role-card:hover, .role-card:focus-within { background: var(--amber); color: var(--bg); }
+.role-card:hover::before, .role-card:focus-within::before, .role-card:hover .role-card__facts, .role-card:focus-within .role-card__facts, .role-card:hover a, .role-card:focus-within a { color: var(--bg); }
+.role-card:focus-within .role-card__title a:focus-visible::after { outline-color: var(--green); outline-offset: 2px; }
+
+.panel { border: 1px solid var(--line2); background: var(--bg2); padding: 8px; }
+.team-cards { display: grid; grid-template-columns: minmax(0, 1fr); }
+.team-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; padding: 6px 10px; border-top: 1px dashed rgba(255, 176, 0, 0.14); font-size: 0.9rem; }
+.team-card:first-child { border-top: 0; }
+.team-card a { font-weight: 600; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.team-card a::after { content: ""; position: absolute; inset: 0; }
+.team-card a:focus-visible { outline: 0; }
+.team-card a:focus-visible::after { outline: 2px solid var(--green); outline-offset: 2px; }
+.team-card__count { color: var(--green); text-align: right; }
+.team-card:hover, .team-card:focus-within { background: var(--amber); color: var(--bg); }
+.team-card:hover a, .team-card:focus-within a, .team-card:hover .team-card__count, .team-card:focus-within .team-card__count { color: var(--bg); }
+
+.browse-band { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; }
+.browse-band p { margin: 0; }
+.browse-band .cmdline { margin-bottom: 12px; }
+.browse-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.browse-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 12px; border: 1px dashed var(--line2); background: rgba(255, 176, 0, 0.04); color: var(--amber); font-size: 0.88rem; text-decoration: none; }
+.browse-links a::before { content: "$\00a0"; color: var(--green); }
+.browse-links a:hover { border-style: solid; border-color: var(--amber); background: var(--amber); color: var(--bg); }
+.browse-links a:hover::before { color: var(--bg); }
+
+@media (min-width: 40rem) {
+  .page #jobs > article, .page main > article { grid-template-columns: 5ch minmax(0, 1fr); column-gap: 14px; }
+  .page #jobs > article::before, .page main > article::before { grid-row: 1 / span 6; font-size: 0.9rem; padding-top: 0.15rem; }
+  .page #jobs > article > *, .page main > article > * { grid-column: 2; }
+  .page main > dl.facts { grid-template-columns: max-content 1fr max-content 1fr; }
+  .page main > dl.facts dt:nth-of-type(2), .page main > dl.facts dt:nth-of-type(2) + dd { border-top: 0; }
+  .page main > dl.facts dt:nth-of-type(even) { border-left: 1px dashed var(--line); }
+  .page main > section.apply-form { padding: 24px; }
+  .role-card { grid-template-columns: 5ch minmax(0, 1fr) minmax(0, 1fr); padding: 16px; }
+  .role-card::before { font-size: 0.9rem; }
+  .role-card__facts { text-align: right; }
+  .team-card { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .team-card::before { content: "drwxr-xr-x"; color: var(--amber3); font-size: 0.8rem; }
+  .team-card:hover::before, .team-card:focus-within::before { color: var(--bg); }
+  .f-grid { grid-template-columns: 1.6fr 1fr; }
+}
+@media (min-width: 64rem) {
+  .hero-inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .hero h1 { font-size: clamp(4.4rem, 6.4vw, 7.4rem); }
+  .site-header { position: sticky; top: 0; z-index: 60; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
