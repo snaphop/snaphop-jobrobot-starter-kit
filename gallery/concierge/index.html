@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Careers at {{company}}</title>
+<meta name="description" content="Open roles at {{company}}. Search jobs and apply online.">
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/home.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#page-content">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><b>{{company}}</b> <span>Careers</span></a>
+    <nav class="nav" aria-label="Site">
+      <ul>
+        <li><a href="/jobs/categories/">Teams</a></li>
+        <li><a href="/jobs/locations/">Locations</a></li>
+        <li><a href="/jobs/types/">Job types</a></li>
+        <li><a class="btn btn-primary" href="/jobs/">All jobs</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div id="page-content">
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-intro">
+      <div>
+        <p class="eyebrow">Careers at {{company}}</p>
+        <h1 id="hero-title">{{words.headline}}</h1>
+      </div>
+      <p class="hero-lede">{{words.intro}}</p>
+    </div>
+
+    <div class="concierge">
+      <div class="chat">
+        <div class="chat-head">
+          <img class="chat-orb" src="/static/img/orb.svg" alt="" width="46" height="46">
+          <div class="chat-id">
+            <h2 id="search-title">Search jobs</h2>
+            <p>By title, keyword or place</p>
+          </div>
+          <span class="count-badge" data-open-roles hidden></span>
+        </div>
+        <div class="chat-log">
+          <p class="bubble">What kind of work are you looking for?</p>
+          <p class="bubble">Search by keyword and location, or browse every open role.</p>
+        </div>
+        <div class="chat-foot">
+          <form class="search" action="/jobs/" method="get" role="search" aria-labelledby="search-title">
+            <div class="field">
+              <label for="hero-term">Job title or keyword</label>
+              <input id="hero-term" name="term" type="search" placeholder="Try a title or a skill" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="hero-place">City or state</label>
+              <input id="hero-place" name="locations" type="search" placeholder="Anywhere" autocomplete="off">
+            </div>
+            <button class="btn btn-primary" type="submit">Search jobs</button>
+          </form>
+          <p class="chips"><a class="chip" href="/jobs/">See all open roles</a> <a class="chip" href="/jobs/categories/">Jobs by team</a> <a class="chip" href="/jobs/locations/">Jobs by location</a></p>
+        </div>
+      </div>
+
+      <section class="matches" aria-labelledby="latest-title" data-latest-section hidden>
+        <h2 id="latest-title">Latest roles</h2>
+        <p class="matches-note">The newest open roles, most recent first.</p>
+        <ul class="role-cards" data-latest-roles></ul>
+        <p class="matches-foot"><a href="/jobs/">See all open roles</a></p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="section section-teams" aria-labelledby="teams-title" data-teams-section hidden>
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">Prefer to browse?</p>
+      <h2 id="teams-title">Browse by team</h2>
+    </div>
+    <ul class="team-cards" data-teams></ul>
+  </div>
+</section>
+
+<section class="section section-browse" aria-labelledby="browse-title">
+  <div class="container">
+    <div class="browse-band">
+      <div>
+        <h2 id="browse-title">More ways to browse</h2>
+        <p><a class="btn btn-light" href="/jobs/">Search jobs</a></p>
+      </div>
+      <ul class="browse-links">
+        <li><a href="/jobs/locations/">Jobs by location</a></li>
+        <li><a href="/jobs/categories/">Jobs by team</a></li>
+        <li><a href="/jobs/types/">Jobs by type</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<footer class="footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="/"><b>{{company}}</b> <span>Careers</span></a>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/jobs/">All jobs</a></li>
+          <li><a href="/jobs/categories/">Jobs by team</a></li>
+          <li><a href="/jobs/locations/">Jobs by location</a></li>
+          <li><a href="/jobs/types/">Jobs by type</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="f-bottom">
+      <span>{{company}}</span>
+      <a href="/">Careers home</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

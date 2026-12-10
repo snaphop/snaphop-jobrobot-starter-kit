@@ -1,0 +1,26 @@
+<main class="job">
+  <a class="job-back" href="{{job.back}}"><span aria-hidden="true">&larr;</span> All jobs</a>
+  <div class="job-head">
+    <p class="kicker"><i aria-hidden="true"></i>{{job.company}}</p>
+    <h1>{{job.title}}</h1>
+    <p class="job-places">{{job.places}}</p>
+    <p class="job-posted">Posted {{job.posted}}</p>
+  </div>
+  <div class="job-grid">
+    <div class="job-main">
+      {{job.summary}}
+      {{job.description}}
+      {{job.requirements}}
+    </div>
+    <div class="job-side">
+      <h2 class="job-side__title">Role details</h2>
+      {{job.facts}}
+      {{job.apply}}
+      {{job.accommodation}}
+      {{job.share}}
+    </div>
+  </div>
+  {{job.applyForm}}
+  {{job.related}}
+  <p class="job-md"><a href="{{job.markdown}}">Read as Markdown</a></p>
+</main>

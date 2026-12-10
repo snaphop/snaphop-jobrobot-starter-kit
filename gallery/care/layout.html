@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} | {{company}}</title>
+<link rel="preload" href="/static/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/site.css">
+{{head}}
+</head>
+<body>
+<a class="skip" href="#page-content">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="/">
+      <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="15" fill="#0F766E"/><path d="M24 37s-12-7-12-15.5A6.8 6.8 0 0 1 24 17.4a6.8 6.8 0 0 1 12 4.1C36 30 24 37 24 37z" fill="#FF8A65"/></svg>
+      <span class="logo-word">{{company}}<small>Careers</small></span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <ul>
+        <li><a href="/jobs/locations/">Locations</a></li>
+        <li><a href="/jobs/categories/">Teams</a></li>
+        <li><a href="/jobs/types/">Job types</a></li>
+        <li><a class="nav-cta" href="/jobs/">Open roles</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="wrap page" id="page-content">
+{{content}}
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/">
+          <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="15" fill="#0F766E"/><path d="M24 37s-12-7-12-15.5A6.8 6.8 0 0 1 24 17.4a6.8 6.8 0 0 1 12 4.1C36 30 24 37 24 37z" fill="#FF8A65"/></svg>
+          <span class="logo-word">{{company}}<small>Careers</small></span>
+        </a>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <p class="foot-title">Find work</p>
+        <ul>
+          <li><a href="/jobs/">All jobs</a></li>
+          <li><a href="/jobs/locations/">Jobs by location</a></li>
+          <li><a href="/jobs/categories/">Jobs by team</a></li>
+          <li><a href="/jobs/types/">Jobs by type</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>{{company}}</p>
+      <p><a href="/">Careers home</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Careers at {{company}}</title>
+<meta name="description" content="Open roles at {{company}}. Search jobs and apply online.">
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/home.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#page-content">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-inner">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span><span class="logo-word"><b>{{company}}</b> <small>Careers</small></span></a>
+    <nav class="nav" aria-label="Site">
+      <ul>
+        <li><a href="/jobs/locations/">Locations</a></li>
+        <li><a href="/jobs/categories/">Teams</a></li>
+        <li><a href="/jobs/types/">Job types</a></li>
+        <li><a class="btn btn-lime" href="/jobs/">Search jobs</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div id="page-content">
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <p class="label"><span class="dot" aria-hidden="true"></span><span>Careers</span> <b data-open-roles hidden></b></p>
+    <h1 class="display hero-title" id="hero-title">{{words.headline}}</h1>
+    <div class="hero-grid">
+      <p class="hero-lede">{{words.intro}}</p>
+      <div>
+        <form class="search" action="/jobs/" method="get" role="search" aria-label="Search jobs">
+          <div class="field">
+            <label for="hero-term">Job title or keyword</label>
+            <input id="hero-term" name="term" type="search" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="hero-place">City or state</label>
+            <input id="hero-place" name="locations" type="search" autocomplete="off">
+          </div>
+          <button class="btn btn-lime" type="submit">Search jobs</button>
+        </form>
+        <p class="hero-all"><a href="/jobs/">See all open roles</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="latest-title" data-latest-section hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">The index</p>
+      <h2 class="display" id="latest-title">Latest <span class="lime">roles</span></h2>
+      <p><a class="btn" href="/jobs/">See all open roles</a></p>
+    </div>
+    <ul class="role-cards" data-latest-roles></ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="teams-title" data-teams-section hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">Teams</p>
+      <h2 class="display" id="teams-title">Browse by <span class="outline">team</span></h2>
+    </div>
+    <ul class="team-cards" data-teams></ul>
+  </div>
+</section>
+
+<section class="sec sec-browse" aria-labelledby="browse-title">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <p class="label">Browse</p>
+        <h2 class="display" id="browse-title">More ways to browse</h2>
+        <p class="band-btn"><a class="btn btn-ink" href="/jobs/">Search jobs</a></p>
+      </div>
+      <ul class="browse-links">
+        <li><a href="/jobs/locations/">Jobs by location</a></li>
+        <li><a href="/jobs/categories/">Jobs by team</a></li>
+        <li><a href="/jobs/types/">Jobs by type</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span><span class="logo-word"><b>{{company}}</b> <small>Careers</small></span></a>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/jobs/">Search jobs</a></li>
+          <li><a href="/jobs/locations/">Jobs by location</a></li>
+          <li><a href="/jobs/categories/">Jobs by team</a></li>
+          <li><a href="/jobs/types/">Jobs by type</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="mega" aria-hidden="true"></div>
+  </div>
+  <div class="wrap legal">
+    <span>{{company}}</span>
+    <a href="/">Careers home</a>
+  </div>
+</footer>
+</body>
+</html>

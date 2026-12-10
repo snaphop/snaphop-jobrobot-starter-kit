@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} | {{company}}</title>
+<link rel="stylesheet" href="/static/site.css">
+{{head}}
+</head>
+<body>
+<a class="skip" href="#page-content">Skip to content</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="/"><span class="logo-word">{{company}}</span><span class="logo-sub">careers</span></a>
+    <nav class="nav" aria-label="Site">
+      <ul>
+        <li><a href="/jobs/locations/">Locations</a></li>
+        <li><a href="/jobs/categories/">Teams</a></li>
+        <li><a href="/jobs/types/">Job types</a></li>
+        <li><a class="nav-cta" href="/jobs/">Open roles</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="wrap page" id="page-content">
+{{content}}
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="foot-brand">
+        <a class="logo" href="/"><span class="logo-word">{{company}}</span><span class="logo-sub">careers</span></a>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="/">Careers home</a></li>
+            <li><a href="/jobs/">Open roles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="/jobs/locations/">Jobs by location</a></li>
+            <li><a href="/jobs/categories/">Jobs by team</a></li>
+            <li><a href="/jobs/types/">Jobs by type</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="fbase"><span>{{company}}</span><a href="/jobs/">Search jobs</a></div>
+  </div>
+</footer>
+</body>
+</html>

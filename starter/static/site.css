@@ -71,6 +71,12 @@ code { font-size: 0.95em; }
 .page main > section > h2:first-child { margin-top: 0; font-size: 1.2rem; }
 .page main > section.share > ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
 .page main > section.share button { margin: 0; padding: 0.4rem 1rem; }
+/* job.html's {{job.facts}}: each fact a term and its value, a date in a <time>. */
+.page main > dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 1rem 0; }
+.page main > dl.facts dt { font-weight: 600; }
+.page main > dl.facts dd { margin: 0; }
+/* job.html's {{job.applyForm}}: the form in a frame, shown once it is ready, or the link beside it. */
+.page main > section.apply-form > iframe:not([hidden]) { display: block; width: 100%; min-height: 24rem; border: 0; }
 .page main ul:not([class]), .page main ol:not([class]) { padding-left: 1.4rem; }
 .page main table { border-collapse: collapse; display: block; overflow-x: auto; }
 .page main > .button { display: block; width: fit-content; margin-top: 2rem; }

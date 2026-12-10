@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2A4A"/><stop offset=".12" stop-color="#4B3D5E"/><stop offset=".26" stop-color="#9A6A6A"/><stop offset=".4" stop-color="#D9A36F"/><stop offset=".5" stop-color="#E9C38B"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6CD8C" stop-opacity=".6"/><stop offset=".5" stop-color="#E9A06E" stop-opacity=".18"/><stop offset=".85" stop-color="#E9A06E" stop-opacity="0"/></radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E5878"/><stop offset="1" stop-color="#3B3555"/></linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3452"/><stop offset="1" stop-color="#1F2540"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2640"/><stop offset=".5" stop-color="#0E1A2B"/></linearGradient>
+    <linearGradient id="refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C38B" stop-opacity="0"/><stop offset=".5" stop-color="#E9C38B" stop-opacity=".55"/><stop offset="1" stop-color="#E9C38B" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1440" height="560" fill="url(#sky)"/>
+  <g fill="#F7F3EC"><circle cx="120" cy="34" r="1.2"/><circle cx="310" cy="70" r="1" opacity=".7"/><circle cx="470" cy="22" r="1.4"/><circle cx="640" cy="58" r="1" opacity=".6"/><circle cx="830" cy="30" r="1.2"/><circle cx="1010" cy="66" r="1" opacity=".7"/><circle cx="1180" cy="26" r="1.4"/><circle cx="1350" cy="60" r="1" opacity=".6"/><circle cx="220" cy="110" r=".9" opacity=".5"/><circle cx="1260" cy="112" r=".9" opacity=".5"/></g>
+  <ellipse cx="720" cy="250" rx="640" ry="250" fill="url(#glow)"/>
+  <g transform="translate(0 -340)">
+    <path fill="url(#far)" opacity=".85" d="M0 640 L80 590 L150 610 L250 520 L330 560 L420 480 L520 560 L600 530 L690 600 L780 540 L860 470 L960 545 L1040 500 L1130 440 L1230 520 L1320 490 L1440 550 V900 H0Z"/>
+    <path fill="url(#mid)" d="M0 700 L70 660 L160 690 L240 610 L310 650 L370 620 L470 700 L560 660 L640 720 L760 690 L880 720 L980 650 L1060 690 L1150 600 L1230 660 L1310 630 L1440 690 V900 H0Z"/>
+    <path fill="none" stroke="#E9C38B" stroke-opacity=".25" d="M240 610 L310 650 L370 620 M1150 600 L1230 660 L1310 630"/>
+    <g fill="#141E33">
+      <path d="M90 770V728h26v-18h18v18h22v42zM200 770V742h34v-22h14v50zM300 770V706h10v-14h8v14h12v64zM410 770V736h44v34zM500 770V748h60v22zM905 770V744h50v26zM1000 770V716h16v-12h10v12h14v54zM1100 770V738h40v-16h16v48zM1210 770V750h56v20zM1310 770V730h30v40z"/>
+    </g>
+    <g fill="#E9C38B" opacity=".7"><rect x="100" y="740" width="3" height="4"/><rect x="124" y="722" width="3" height="4"/><rect x="212" y="752" width="3" height="4"/><rect x="424" y="746" width="3" height="4"/><rect x="1010" y="730" width="3" height="4"/><rect x="1112" y="748" width="3" height="4"/><rect x="1322" y="742" width="3" height="4"/></g>
+    <rect x="0" y="770" width="1440" height="130" fill="url(#water)"/>
+    <g fill="url(#refl)"><rect x="520" y="784" width="400" height="2"/><rect x="580" y="798" width="280" height="2" opacity=".8"/><rect x="630" y="814" width="180" height="2" opacity=".6"/><rect x="680" y="832" width="80" height="2" opacity=".5"/></g>
+    <path fill="#0B1524" opacity=".9" d="M0 800 C200 780 320 820 480 812 S760 790 900 818 S1260 790 1440 806 V900 H0Z"/>
+  </g>
+</svg>
