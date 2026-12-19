@@ -16,10 +16,12 @@ listing, job pages and application form into, and any pages of the employer's ow
 1. Start the watcher in the background, `node dev.mjs package --company 'the employer's name'`, and keep it running.
 2. After each change, read what it printed, or run `./site-package check package --no-browser --json`
    yourself, and fix every line it reports before you go on. A change is done when the package is valid.
-3. Look at the result: the preview serves your own pages at `/`, the job listing at `/jobs/`, a job at
+3. Keep `<header>` and `<footer>` markup in sync between `layout.html` and every content page (`index.html`,
+   `about/index.html`, etc.) whenever you change navigation or branding.
+4. Look at the result: the preview serves your own pages at `/`, the job listing at `/jobs/`, a job at
    `/jobs/accessibility-sample-job.html` and the application form at `/apply/accessibility-sample-job`. Check them at
    320 and at 1280 pixels wide if you can open a browser.
-4. Before you call a version finished, run `./site-package check package` without `--no-browser`, so
+5. Before you call a version finished, run `./site-package check package` without `--no-browser`, so
    the accessibility check runs too, and fix what it reports. If it says `accessibility: not run` and exits 3, run
    the install command it prints and check again. Only the generated pages block activation, but fix your own pages'
    findings as well.
@@ -33,9 +35,14 @@ Upload only when the person you are working with asks you to.
    the starter kit does. `JOBROBOT_URL` and `JOBROBOT_KEY` are the names from before Job Robot moved to the SnapHop
    dashboard, and its old keys no longer work: if only those are set, say so and how to set the new ones.
 2. Run the full check above, then `./site-package pack package package.zip`.
-3. Read `https://jobrobot.snaphop.ai/llms.txt`, find the command that uploads a site package, and run it with
-   `$JOBROBOT_API` for `API`, `$JOBROBOT_SITE` for `SITE_ID`, `$JOBROBOT_TOKEN` for the key and `@package.zip` as
-   the body. Prefer that command to the MCP tool: it sends the file as it is.
+3. Upload the ZIP directly (prefer `curl` to any MCP upload tool so the archive is sent as-is without base64 overhead):
+
+   ```sh
+   curl -sS --max-time 120 -X POST "$JOBROBOT_API/tenants/$JOBROBOT_SITE/packages" \
+     -H "Authorization: Bearer $JOBROBOT_TOKEN" \
+     -H 'Content-Type: application/zip' \
+     --data-binary @package.zip
+   ```
 4. If the answer is `PACKAGE_INVALID`, fix every problem it lists and upload again. If it is `401`, the key is unknown,
    expired or revoked; `403` `SCOPE_DENIED`, the key lacks **Upload site packages**; `404` `SITE_NOT_FOUND`, the site
    is not in that workspace: say which, and ask the person to fix it rather than retrying. Otherwise report the

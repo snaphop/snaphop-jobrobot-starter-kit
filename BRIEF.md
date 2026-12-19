@@ -48,17 +48,20 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
   | `{{company}}` | wherever `{{title}}` may stand, as often as wanted | the employer's name |
   | `{{base}}` | optional; only at the start of an `<a href>` or a `content` attribute, followed by nothing or by `/`, `?` or `#` | the site's public address, such as `https://careers.acme.com` or `https://acme.com/careers`, with no slash at the end |
 
-  The `<title>` the layout must have is written exactly this way:
+  The layout's `<title>` must include both `{{title}}` and `{{company}}`, for example:
 
   ```html
   <title>{{title}} | {{company}}</title>
   ```
 
+  Another plain separator such as `·` (`<title>{{title}} · {{company}}</title>`) is also accepted.
+
 - Put `{{content}}` inside a container with an `id` that the skip link targets. Do not wrap it in `<main>`: the
   generated content brings its own `<main>`.
 - **No JavaScript at all.** No `<script>`, no `onclick` or any other event handler, no `javascript:` links, no
   `<noscript>`. Also none of `<form>`, `<iframe>`, `<object>`, `<embed>`, `<video>`, `<audio>`, `<canvas>`, `<dialog>`,
-  `<template>`, `<input>`, `<button>`, `<select>` or `<textarea>`, and no `<meta http-equiv>`. Navigation is links.
+  `<template>`, `<input>`, `<button>`, `<select>` or `<textarea>`, and no `<meta http-equiv>`. Navigation is links: for
+  mobile viewports, use wrapping flex links rather than a JavaScript hamburger menu or a checkbox hack.
 - `<link>` may only be `stylesheet`, `icon`, `apple-touch-icon` or `preload` (with `as` of `font`, `style` or `image`),
   and must name a file in the package. No CDN stylesheets and no Google Fonts links: bring fonts into the package.
 - Inline `<style>` and `style=""` are allowed, and are parsed, so they must be valid CSS. A `<style>` inside an
@@ -76,7 +79,7 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
   a jobs list, a search box or an apply form of your own in the layout.
 - If the employer offers the site's assistant, link to it at `/assist/` on the **apply hostname**, which is the
   career hostname's first label with `-apply` added: `https://careers-apply.acme.com/assist/` beside
-  `https://careers.acme.com/`. The starter's footer does. Leave the link out if they do not offer it, because the
+  `https://careers.acme.com/`. Leave the link out if they do not offer it, because the
   page is not there until they do. Do not build a chat box of your own: the assistant is a page the product serves.
 - If the employer offers job alerts, link to them at `/alerts/` on the same **apply hostname**:
   `https://careers-apply.acme.com/alerts/`, with words such as "Get job alerts". A candidate sets one up there by
@@ -88,7 +91,8 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
   and `<div id="jobs">` with one `<article>` per job -- an `<h2>` with the link, a paragraph for each fact and a
   `<time>` -- then a `<nav aria-label="Job pages">`. Where the site has a talent community, a
   `<p class="talent-community">` with its link follows that `<div>`, outside it. When a visitor searches, the search
-  draws its results in that `<div>` in its own design. A job page is `<main>` with a back link, an `<h1>`, the company, a paragraph for each fact
+  draws its results in that `<div>` in its own design; on dark themes, set `color-scheme: dark;` on `:root` so native
+  form controls and embedded widgets match your palette. A job page is `<main>` with a back link, an `<h1>`, the company, a paragraph for each fact
   as `<strong>` and its value, the description, a `<section>` of what the role requires, `<a class="button">` to apply,
   a `<section class="share">` of share links, and a link to its Markdown; to draw it in your own markup instead, add
   `job.html` (below). The apply form is a
@@ -260,6 +264,61 @@ application form below Apply, so restyle a copy of it.
     script, a style, a template, a comment, an address, any other attribute or a value without quotes is refused, and
     so is a word `package.json` does not declare.
 
+## Reading `jobs/full.json` from content pages
+
+When a content page displays live open-role counts, featured roles, or team/location links, fetch
+`new URL("jobs/full.json", document.baseURI)` (or `../jobs/full.json` one folder down) with `{credentials: "omit"}`.
+Always keep static fallback links to `/jobs/` so the page works without JavaScript or when `openRoles` is `0`.
+
+`jobs/full.json` has this structure:
+
+```json
+{
+  "schemaVersion": 1,
+  "company": "Acme Health",
+  "site": "https://careers.acme.com",
+  "openRoles": 4,
+  "facets": {
+    "locations": [
+      { "value": "United States, Illinois, Springfield", "openRoles": 2, "url": "https://careers.acme.com/jobs/locations/united-states/illinois/springfield/", "markdownUrl": "..." }
+    ],
+    "categories": [
+      { "value": "Nursing", "openRoles": 1, "url": "https://careers.acme.com/jobs/categories/nursing/", "markdownUrl": "..." }
+    ],
+    "types": [ ... ],
+    "workplace": [ ... ],
+    "seniority": [ ... ]
+  },
+  "jobs": [
+    {
+      "jobId": "registered-nurse-night-shift",
+      "title": "Registered Nurse, Night Shift",
+      "company": "Acme Health",
+      "locations": [{ "city": "Springfield", "region": "Illinois", "country": "United States" }],
+      "publishedAt": "2026-01-01T00:00:00Z",
+      "expiresAt": null,
+      "startDate": "2026-02-02",
+      "endDate": "2027-02-01",
+      "classifications": { "type": "Full-time", "categories": "Nursing" },
+      "requirements": {
+        "employmentType": "full-time",
+        "seniority": "mid",
+        "workplace": "on-site",
+        "compensation": { "currency": "USD", "minimum": 72000, "maximum": 86000, "unit": "year", "statedByEmployer": true },
+        "skills": ["Patient care", "Triage"]
+      },
+      "url": "https://careers.acme.com/jobs/registered-nurse-night-shift.html",
+      "markdownUrl": "https://careers.acme.com/jobs/registered-nurse-night-shift.md",
+      "applyUrl": "https://careers-apply.acme.com/apply/registered-nurse-night-shift",
+      "descriptionMarkdown": "..."
+    }
+  ]
+}
+```
+
+Any classification key or requirement field may be absent or `null` on a given role, and `jobs` may be empty when no
+roles are open. Link role cards to `job.url` (not a custom client-side detail view), and facet links to `facet.url`.
+
 ## Counting applications
 
 To count applications in the employer's analytics, name one JavaScript file of the package as its tracking script.
@@ -363,6 +422,17 @@ block. What fails most often:
 - the page wider than 320 pixels, from a fixed width, a wide image or a long unbroken word;
 - missing `lang` on `<html>`, a missing `<title>`, headings out of order, an image without `alt`;
 - a `<nav>` without an `aria-label` when there is more than one, and no skip link.
+
+## Multi-language and right-to-left (RTL) sites
+
+- Set `<html lang="...">` in `layout.html` and every content page to the site's primary BCP 47 language tag (such as
+  `en`, `fr`, `de`, `es`, `ja`, `ar`).
+- For right-to-left languages (`ar`, `he`, `fa`, `ur`), set `dir="rtl"` on `<html>` and prefer CSS logical properties
+  (`margin-inline`, `padding-inline`, `border-inline-start`, `text-align: start`) so both your pages and the generated
+  listing, job, and apply pages mirror cleanly.
+- When self-hosting WOFF2 fonts for non-English sites, include the required character subsets (for example `latin-ext`
+  for European diacritics, `cyrillic`, `arabic`, or CJK subsets) while staying within the 500-file and 20 MiB archive
+  limits.
 
 ## Before upload
 
