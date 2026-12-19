@@ -85,19 +85,26 @@ code { font-size: 0.95em; }
 .button:hover { background: var(--accent-dark); color: #ffffff; }
 
 /* The apply form, rendered by the product's application script */
-.page form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; max-width: 44rem; }
-.page label { display: block; font-weight: 600; margin: 1rem 0 0.35rem; }
-.page fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0.75rem 1rem 1rem; }
-.page legend { font-weight: 600; padding: 0 0.35rem; }
-.page fieldset label { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 400; margin: 0.25rem 1.25rem 0.25rem 0; }
-.page input:not([type="radio"]):not([type="checkbox"]), .page select, .page textarea { width: 100%; max-width: 100%; font: inherit; color: var(--ink); background: #ffffff; border: 2px solid #6b7480; border-radius: 8px; padding: 0.65rem 0.8rem; }
-.page textarea { min-height: 8rem; }
-.page input[aria-invalid="true"], .page select[aria-invalid="true"], .page textarea[aria-invalid="true"] { border-color: #a1260d; }
-.page button { font: inherit; font-weight: 600; background: var(--accent); color: #ffffff; border: 0; border-radius: 999px; padding: 0.75rem 1.5rem; margin: 1rem 0.5rem 0 0; cursor: pointer; }
-.page button:hover { background: var(--accent-dark); }
-.page button[type="button"] { background: #ffffff; color: var(--accent); border: 2px solid var(--accent); }
-.page [role="alert"] { color: #a1260d; font-weight: 600; }
+.page form, body[data-apply-embed] form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; max-width: 44rem; }
+.page label, body[data-apply-embed] label { display: block; font-weight: 600; margin: 1rem 0 0.35rem; }
+.page fieldset, body[data-apply-embed] fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0.75rem 1rem 1rem; min-width: 0; }
+.page legend, body[data-apply-embed] legend { font-weight: 600; padding: 0 0.35rem; }
+.page fieldset label, body[data-apply-embed] fieldset label { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 400; margin: 0.25rem 1.25rem 0.25rem 0; }
+.page input:not([type="radio"]):not([type="checkbox"]), .page select, .page textarea, body[data-apply-embed] input:not([type="radio"]):not([type="checkbox"]), body[data-apply-embed] select, body[data-apply-embed] textarea { width: 100%; max-width: 100%; font: inherit; color: var(--ink); background: #ffffff; border: 2px solid #6b7480; border-radius: 8px; padding: 0.65rem 0.8rem; }
+.page textarea, body[data-apply-embed] textarea { min-height: 8rem; }
+.page input[aria-invalid="true"], .page select[aria-invalid="true"], .page textarea[aria-invalid="true"], body[data-apply-embed] input[aria-invalid="true"], body[data-apply-embed] select[aria-invalid="true"], body[data-apply-embed] textarea[aria-invalid="true"] { border-color: #a1260d; }
+.page button, body[data-apply-embed] button { font: inherit; font-weight: 600; background: var(--accent); color: #ffffff; border: 0; border-radius: 999px; padding: 0.75rem 1.5rem; margin: 1rem 0.5rem 0 0; cursor: pointer; }
+.page button:hover, body[data-apply-embed] button:hover { background: var(--accent-dark); }
+.page button[type="button"], body[data-apply-embed] button[type="button"] { background: #ffffff; color: var(--accent); border: 2px solid var(--accent); }
+.page [role="alert"], body[data-apply-embed] [role="alert"] { color: #a1260d; font-weight: 600; }
 #form-errors:not(:empty) { border-left: 6px solid #a1260d; background: #fdf1ee; padding: 0.75rem 1rem; border-radius: 8px; }
+
+/* The form alone in a frame on a role's page: the page's body, with no header, footer or .page around it. */
+body[data-apply-embed] { background: transparent; overflow-wrap: anywhere; }
+body[data-apply-embed] main { padding: 4px; }
+body[data-apply-embed] main > h1 { font-size: 1.35rem; margin: 0 0 0.75rem; }
+body[data-apply-embed] form { max-width: none; padding: 1.25rem; }
+body[data-apply-embed] p { margin: 0.75rem 0; }
 
 /* Content pages: yours to change */
 .hero { padding: 1rem 0 2rem; }

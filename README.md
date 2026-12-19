@@ -1,7 +1,8 @@
 # SnapHop Job Robot starter kit
 
-Everything an agency needs to design an employer's career site with an AI tool -- Claude Code, the one
-supported, or any other, such as Lovable, Replit or v0 -- and hand it over as a **site package** for SnapHop Job Robot.
+Everything an agency needs to design an employer's career site with an AI tool -- **Claude Code**, **Codex** (or
+another CLI coding agent), or a hosted app builder such as Lovable, Replit or v0 -- and hand it over as a **site
+package** for SnapHop Job Robot.
 
 A site package is a folder of plain HTML, CSS, images and fonts: the frame Job Robot renders its job listing, job
 pages and apply form into, the inside of each job page if you want to design that too (`job.html`), and any pages of
@@ -11,11 +12,15 @@ your own. You design it; Job Robot fills the job pages and runs the application 
 
 | | |
 |---|---|
-| [`BRIEF.md`](BRIEF.md) | The package rules, written as instructions for a design tool. Put it into the tool before you design. |
-| [`starter/`](starter/) | A package that already follows every rule. The fastest route is to restyle a copy of it. |
-| [`start/`](start/) | How to start in [Claude Code](start/claude-code.md) or [any other tool](start/other-tools.md), such as Lovable, Replit or v0. Claude Code also uploads to Job Robot from the same session. |
+| [`BRIEF.md`](BRIEF.md) | The package rules and `jobs/full.json` schema, written as instructions for a design tool. Put it into the tool before you design. |
+| [`CLIENT-INTAKE.md`](CLIENT-INTAKE.md) | A 1-page discovery checklist to send to an employer and paste into your AI agent before building. |
+| [`starter/`](starter/) | A minimal package that already follows every rule. Restyle a copy of it, or start from a `gallery/` theme. |
+| [`start/`](start/) | How to start in [Claude Code](start/claude-code.md), [Codex / CLI agents](start/codex.md), or [any other tool](start/other-tools.md) such as Lovable, Replit or v0. |
+| [`guides/`](guides/) | Agency cookbooks: [generated page markup](guides/generated-markup.md), [self-hosting WOFF2 fonts](guides/fonts-and-assets.md), [analytics & consent](guides/analytics-and-consent.md), and [multi-page header/footer sync](guides/multi-page.md). |
+| [`fixtures/`](fixtures/) | Edge-case `jobs/full.json` feeds (`empty`, `messy-long`, `multilingual`) for testing with `--feed`. |
 | [`examples/`](examples/) | Two finished packages by fictional agencies, `northbeam` and `fieldnote`, to see what a designed site looks like. |
-| [`gallery/`](gallery/) | The premade packages Job Robot's gallery offers, each at the version [`catalogue.json`](gallery/catalogue.json) names. To customize one, copy its folder, edit it, check it and upload it as your own package. |
+| [`gallery/`](gallery/) | The 20 premade packages Job Robot's gallery offers (browse [`gallery/index.html`](gallery/index.html) and [`catalogue.json`](gallery/catalogue.json)). Copy any folder, edit it, check it and upload it as your own package. |
+| [`career-site-templates/`](career-site-templates/) | Standalone visual concept mockups that inspired `gallery/`. **Not valid site packages** (they use Google Fonts, inline scripts and mock data); use `gallery/` or `starter/` for real packages. |
 | [Releases](https://github.com/snaphop/snaphop-jobrobot-starter-kit/releases) | The site package tool, which checks a package on your machine exactly as the upload does: an executable for each system, and `site-package-tool.jar` for Java. |
 
 ## The steps

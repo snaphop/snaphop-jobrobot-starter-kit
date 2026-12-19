@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "company": "Acme Health",
+  "site": "https://careers.acme.example",
+  "applyApi": "https://careers-apply.acme.example/api/applications/openapi.json",
+  "mcp": "https://careers-apply.acme.example/mcp",
+  "privacyUrl": "https://acme.example/privacy",
+  "accommodationContact": null,
+  "openRoles": 0,
+  "facets": {
+    "locations": [],
+    "categories": [],
+    "types": [],
+    "workplace": [],
+    "seniority": []
+  },
+  "jobs": []
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "company": "Atelier Lumière & Co.",
+  "site": "https://carrieres.lumiere.example",
+  "applyApi": "https://carrieres-apply.lumiere.example/api/applications/openapi.json",
+  "mcp": "https://carrieres-apply.lumiere.example/mcp",
+  "privacyUrl": "https://lumiere.example/confidentialite",
+  "accommodationContact": null,
+  "openRoles": 2,
+  "facets": {
+    "locations": [
+      { "value": "France, Île-de-France, Paris", "openRoles": 1, "url": "https://carrieres.lumiere.example/jobs/locations/france/ile-de-france/paris/", "markdownUrl": "https://carrieres.lumiere.example/jobs/locations/france/ile-de-france/paris/index.md" },
+      { "value": "Canada, Québec, Montréal", "openRoles": 1, "url": "https://carrieres.lumiere.example/jobs/locations/canada/quebec/montreal/", "markdownUrl": "https://carrieres.lumiere.example/jobs/locations/canada/quebec/montreal/index.md" }
+    ],
+    "categories": [
+      { "value": "Ingénierie", "openRoles": 1, "url": "https://carrieres.lumiere.example/jobs/categories/ingenierie/", "markdownUrl": "https://carrieres.lumiere.example/jobs/categories/ingenierie/index.md" },
+      { "value": "Création & Design", "openRoles": 1, "url": "https://carrieres.lumiere.example/jobs/categories/creation-design/", "markdownUrl": "https://carrieres.lumiere.example/jobs/categories/creation-design/index.md" }
+    ],
+    "types": [
+      { "value": "CDI — Temps plein", "openRoles": 2, "url": "https://carrieres.lumiere.example/jobs/types/cdi-temps-plein/", "markdownUrl": "https://carrieres.lumiere.example/jobs/types/cdi-temps-plein/index.md" }
+    ],
+    "workplace": [],
+    "seniority": []
+  },
+  "jobs": [
+    {
+      "jobId": "ingenieur-systemes-embarques",
+      "title": "Ingénieur·e Systèmes Embarqués — Énergie & Mobilité",
+      "company": "Atelier Lumière & Co.",
+      "locations": [{ "city": "Paris", "region": "Île-de-France", "country": "France" }],
+      "publishedAt": "2026-12-10T00:00:00Z",
+      "expiresAt": null,
+      "startDate": null,
+      "endDate": null,
+      "classifications": { "type": "CDI — Temps plein", "categories": "Ingénierie" },
+      "requirements": { "employmentType": "full-time", "workplace": "hybrid" },
+      "url": "https://carrieres.lumiere.example/jobs/ingenieur-systemes-embarques.html",
+      "markdownUrl": "https://carrieres.lumiere.example/jobs/ingenieur-systemes-embarques.md",
+      "applyUrl": "https://carrieres-apply.lumiere.example/apply/ingenieur-systemes-embarques",
+      "descriptionMarkdown": "Concevoir des systèmes embarqués fiables pour la transition énergétique."
+    },
+    {
+      "jobId": "designer-produit-senior",
+      "title": "Designer Produit Senior — Expérience Candidat",
+      "company": "Atelier Lumière & Co.",
+      "locations": [{ "city": "Montréal", "region": "Québec", "country": "Canada" }],
+      "publishedAt": "2026-12-08T00:00:00Z",
+      "expiresAt": null,
+      "startDate": null,
+      "endDate": null,
+      "classifications": { "type": "CDI — Temps plein", "categories": "Création & Design" },
+      "requirements": { "employmentType": "full-time", "workplace": "remote" },
+      "url": "https://carrieres.lumiere.example/jobs/designer-produit-senior.html",
+      "markdownUrl": "https://carrieres.lumiere.example/jobs/designer-produit-senior.md",
+      "applyUrl": "https://carrieres-apply.lumiere.example/apply/designer-produit-senior",
+      "descriptionMarkdown": "Façonner des interfaces accessibles et rapides en français et en anglais."
+    }
+  ]
+}

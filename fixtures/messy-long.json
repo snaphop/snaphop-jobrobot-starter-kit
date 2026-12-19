@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "company": "Northstar International Logistics and Supply Chain Holdings",
+  "site": "https://careers.northstar.example",
+  "applyApi": "https://careers-apply.northstar.example/api/applications/openapi.json",
+  "mcp": "https://careers-apply.northstar.example/mcp",
+  "privacyUrl": "https://northstar.example/privacy",
+  "accommodationContact": "accommodations@northstar.example",
+  "openRoles": 2,
+  "facets": {
+    "locations": [
+      { "value": "United States, California, San Francisco", "openRoles": 1, "url": "https://careers.northstar.example/jobs/locations/united-states/california/san-francisco/", "markdownUrl": "https://careers.northstar.example/jobs/locations/united-states/california/san-francisco/index.md" },
+      { "value": "United Kingdom, England, London", "openRoles": 1, "url": "https://careers.northstar.example/jobs/locations/united-kingdom/england/london/", "markdownUrl": "https://careers.northstar.example/jobs/locations/united-kingdom/england/london/index.md" }
+    ],
+    "categories": [
+      { "value": "Enterprise Platform Infrastructure & Reliability Engineering", "openRoles": 1, "url": "https://careers.northstar.example/jobs/categories/enterprise-platform-infrastructure-reliability-engineering/", "markdownUrl": "https://careers.northstar.example/jobs/categories/enterprise-platform-infrastructure-reliability-engineering/index.md" }
+    ],
+    "types": [
+      { "value": "Full-time", "openRoles": 1, "url": "https://careers.northstar.example/jobs/types/full-time/", "markdownUrl": "https://careers.northstar.example/jobs/types/full-time/index.md" }
+    ],
+    "workplace": [
+      { "value": "Hybrid", "openRoles": 1, "url": "https://careers.northstar.example/jobs/workplace/hybrid/", "markdownUrl": "https://careers.northstar.example/jobs/workplace/hybrid/index.md" }
+    ],
+    "seniority": [
+      { "value": "Staff", "openRoles": 1, "url": "https://careers.northstar.example/jobs/seniority/staff/", "markdownUrl": "https://careers.northstar.example/jobs/seniority/staff/index.md" }
+    ]
+  },
+  "jobs": [
+    {
+      "jobId": "principal-distributed-systems-observability-architect-emea-amer",
+      "title": "Principal Distributed Systems & Cross-Regional Observability Platform Architect (Kubernetes/Multi-Cloud/Zero-Trust)",
+      "company": "Northstar International Logistics and Supply Chain Holdings",
+      "locations": [
+        { "city": "San Francisco", "region": "California", "country": "United States" },
+        { "city": "New York", "region": "New York", "country": "United States" },
+        { "city": "London", "region": "England", "country": "United Kingdom" },
+        { "city": "Frankfurt", "region": "Hesse", "country": "Germany" },
+        { "city": "Singapore", "region": null, "country": "Singapore" }
+      ],
+      "publishedAt": "2026-12-01T00:00:00Z",
+      "expiresAt": null,
+      "startDate": null,
+      "endDate": null,
+      "classifications": {
+        "type": "Full-time",
+        "categories": "Enterprise Platform Infrastructure & Reliability Engineering"
+      },
+      "requirements": {
+        "employmentType": "full-time",
+        "seniority": "staff",
+        "workplace": "hybrid",
+        "compensation": { "currency": "USD", "minimum": 210000, "maximum": 265000, "unit": "year", "statedByEmployer": true },
+        "skills": ["Kubernetes", "OpenTelemetry", "Distributed Systems"]
+      },
+      "url": "https://careers.northstar.example/jobs/principal-distributed-systems-observability-architect-emea-amer.html",
+      "markdownUrl": "https://careers.northstar.example/jobs/principal-distributed-systems-observability-architect-emea-amer.md",
+      "applyUrl": "https://careers-apply.northstar.example/apply/principal-distributed-systems-observability-architect-emea-amer",
+      "descriptionMarkdown": "Lead reliability architecture across five global regions with long unbroken identifiers like `OBSERVABILITY_PLATFORM_ARCHITECTURE_2026_EMEA_AMER_V2`."
+    },
+    {
+      "jobId": "warehouse-associate-no-classifications",
+      "title": "Warehouse Associate",
+      "company": "Northstar International Logistics and Supply Chain Holdings",
+      "locations": [],
+      "publishedAt": "2026-11-15T00:00:00Z",
+      "expiresAt": null,
+      "startDate": null,
+      "endDate": null,
+      "classifications": {},
+      "requirements": {},
+      "url": "https://careers.northstar.example/jobs/warehouse-associate-no-classifications.html",
+      "markdownUrl": "https://careers.northstar.example/jobs/warehouse-associate-no-classifications.md",
+      "applyUrl": "https://careers-apply.northstar.example/apply/warehouse-associate-no-classifications",
+      "descriptionMarkdown": "Role with empty locations, empty classifications, and empty requirements to test optional UI elements."
+    }
+  ]
+}

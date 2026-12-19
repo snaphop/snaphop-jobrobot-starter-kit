@@ -21,13 +21,15 @@ all of it. The rules the package is checked against are all in [`BRIEF.md`](../B
 
 1. Make a folder for the site, and copy into it:
    - [`BRIEF.md`](../BRIEF.md);
-   - [`starter/`](../starter/), renamed `package/`: the package Claude Code restyles;
+   - [`starter/`](../starter/) **or** any theme folder from [`gallery/`](../gallery/) (such as `gallery/horizon/`),
+     renamed `package/`: the package Claude Code restyles;
    - [`claude-code/CLAUDE.md`](claude-code/CLAUDE.md) and [`claude-code/dev.mjs`](claude-code/dev.mjs), at the
      folder's root;
    - `site-package` (`site-package.exe` on Windows), or `site-package-tool.jar`.
 2. Open Claude Code in that folder. It reads `CLAUDE.md`, which points it at `BRIEF.md` and the tool.
 3. Tell it the employer's brand -- colours, logo, typefaces, the tone of the words -- the site's hostname, and
-   whether the employer offers job alerts and the site's assistant. If the look was explored elsewhere first, in a
+   whether the employer offers job alerts and the site's assistant (see [`CLIENT-INTAKE.md`](../CLIENT-INTAKE.md) for a
+   ready-to-use checklist). If the look was explored elsewhere first, in a
    design canvas or a mockup, give Claude Code a screenshot of it, or its downloaded file, as the reference to build
    from: the package is still written here, as files.
 
@@ -71,8 +73,9 @@ runs.
    export JOBROBOT_TOKEN='the key'
    ```
 
-3. Ask Claude Code to upload. It runs `check` with the accessibility check as well, `pack`s the ZIP, and sends it
-   with the upload command in Job Robot's guide, [jobrobot.snaphop.ai/llms.txt](https://jobrobot.snaphop.ai/llms.txt).
+3. Ask Claude Code to upload. It runs `check` with the accessibility check as well, `pack`s the ZIP, and uploads it
+   directly to `$JOBROBOT_API/tenants/$JOBROBOT_SITE/packages` (the full API reference is in
+   [jobrobot.snaphop.ai/llms.txt](https://jobrobot.snaphop.ai/llms.txt)).
    Job Robot checks it again and answers its digest, or each problem by file and line, which Claude Code fixes before
    it uploads again.
 4. In Career Sites on the dashboard, the site's **Design** tab has the **Site package** page, where **Preview** opens

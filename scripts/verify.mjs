@@ -24,7 +24,8 @@ const browser = args.includes("--browser");
 const named = args.indexOf("--jar") >= 0 ? resolve(args[args.indexOf("--jar") + 1]) : null;
 const executable = args.indexOf("--tool") >= 0 ? resolve(args[args.indexOf("--tool") + 1]) : null;
 const RELEASE = "https://github.com/snaphop/snaphop-jobrobot-starter-kit/releases/latest/download/";
-const PACKAGES = ["starter", "examples/northbeam", "examples/fieldnote"];
+const GALLERY = JSON.parse(readFileSync(join(kit, "gallery/catalogue.json"), "utf8")).packages.map(p => `gallery/${p.id}`);
+const PACKAGES = ["starter", "examples/northbeam", "examples/fieldnote", ...GALLERY];
 const work = mkdtempSync(join(tmpdir(), "kit-verify-"));
 let failures = 0;
 
