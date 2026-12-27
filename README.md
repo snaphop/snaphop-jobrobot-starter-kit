@@ -17,7 +17,7 @@ your own. You design it; Job Robot fills the job pages and runs the application 
 | [`starter/`](starter/) | A minimal package that already follows every rule. Restyle a copy of it, or start from a `gallery/` theme. |
 | [`start/`](start/) | How to start in [Claude Code](start/claude-code.md), [Codex / CLI agents](start/codex.md), or [any other tool](start/other-tools.md) such as Lovable, Replit or v0. |
 | [`guides/`](guides/) | Agency cookbooks: [generated page markup](guides/generated-markup.md), [self-hosting WOFF2 fonts](guides/fonts-and-assets.md), [analytics & consent](guides/analytics-and-consent.md), and [multi-page header/footer sync](guides/multi-page.md). |
-| [`fixtures/`](fixtures/) | Edge-case `jobs/full.json` feeds (`empty`, `messy-long`, `multilingual`) for testing with `--feed`. |
+| [`fixtures/`](fixtures/) | Edge-case `jobs/full.json` feeds (`empty`, `messy-long`, `multilingual`): `check --feed` reports the `job.html` facts no role states, and the data shows what to design for. |
 | [`examples/`](examples/) | Two finished packages by fictional agencies, `northbeam` and `fieldnote`, to see what a designed site looks like. |
 | [`gallery/`](gallery/) | The 20 premade packages Job Robot's gallery offers (browse [`gallery/index.html`](gallery/index.html) and [`catalogue.json`](gallery/catalogue.json)). Copy any folder, edit it, check it and upload it as your own package. |
 | [`career-site-templates/`](career-site-templates/) | Standalone visual concept mockups that inspired `gallery/`. **Not valid site packages** (they use Google Fonts, inline scripts and mock data); use `gallery/` or `starter/` for real packages. |

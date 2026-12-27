@@ -237,10 +237,10 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
 .search-tile h2 { font-size: clamp(1.875rem, 3vw, 2.5rem); }
 .search-note { margin: 8px 0 0; font-size: 0.9375rem; color: var(--on-dark-2); }
 .search { display: grid; gap: 12px; margin-top: 24px; }
-.field label { display: block; margin-bottom: 6px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--on-dark-2); }
-.field input { width: 100%; min-width: 0; height: 52px; border-radius: 14px; border: 1px solid var(--dark-line); background: var(--dark-2); color: var(--on-dark); padding: 0 16px; font-size: 1rem; -webkit-appearance: none; appearance: none; }
-.field input::placeholder { color: var(--on-dark-2); opacity: 1; }
-.field input:focus-visible { outline: 3px solid var(--green-light); outline-offset: 2px; border-color: var(--green-light); border-radius: 14px; }
+:where(form[role="search"]) .field label { display: block; margin-bottom: 6px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--on-dark-2); }
+:where(form[role="search"]) .field input { width: 100%; min-width: 0; height: 52px; border-radius: 14px; border: 1px solid var(--dark-line); background: var(--dark-2); color: var(--on-dark); padding: 0 16px; font-size: 1rem; -webkit-appearance: none; appearance: none; }
+:where(form[role="search"]) .field input::placeholder { color: var(--on-dark-2); opacity: 1; }
+:where(form[role="search"]) .field input:focus-visible { outline: 3px solid var(--green-light); outline-offset: 2px; border-color: var(--green-light); border-radius: 14px; }
 .search .btn { width: 100%; margin-top: 4px; }
 .search-tile .btn:focus-visible { outline-color: var(--green-light); }
 .search-count { margin: auto 0 0; padding-top: 22px; font-family: var(--f-display); font-weight: 800; font-size: 1.75rem; letter-spacing: -0.04em; line-height: 1; color: var(--green-light); }
@@ -336,3 +336,7 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   .role-card:hover, .team-card:hover, .page #jobs > article:hover, .page main > article:hover, .btn:active { transform: none; }
 }
+
+/* Room at the foot of the page for the chat's launcher, which is fixed to the viewport's corner, so nothing at the
+   end of the footer stays hidden under it once the page is scrolled to its end. */
+body:not([data-apply-embed]) footer.footer::after { content: ""; display: block; height: 80px; }

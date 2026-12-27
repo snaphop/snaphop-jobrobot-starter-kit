@@ -103,6 +103,11 @@ code { font-size: 1em; }
 .page [data-snaphop-jobsearch] { margin-top: 1.5rem; }
 .page [data-snaphop-jobsearch] > p { color: var(--green); font-weight: 600; font-size: 0.92rem; margin-top: 0; }
 .page [data-snaphop-jobsearch] > p::before { content: "> "; }
+/* The job map and the job search are drawn light by default; on this dark page they take its colors. */
+[data-job-map] { --card: var(--bg2); --text: var(--amber); --line: var(--line2); --primary: var(--amber-hi); --accent: var(--amber-hi); }
+[data-snaphop-jobsearch]::part(heading) { color: var(--amber); }
+[data-snaphop-jobsearch]::part(interpretation) { color: var(--amber2); }
+[data-snaphop-jobsearch]::part(status) { background: #ffffff; }
 .page nav[aria-label="Browse jobs"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 12px; margin: 1.25rem 0 2rem; }
 .page nav[aria-label="Browse jobs"] section { background: var(--bg2); border: 1px solid var(--line2); padding: 14px 16px; }
 .page nav[aria-label="Browse jobs"] h2 { font-family: var(--mono); font-size: 0.74rem; font-weight: 400; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber2); margin: 0 0 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--line); }
@@ -227,11 +232,11 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
 .hero-all { margin: 28px 0 0; }
 .term { min-width: 0; border: 1px solid var(--line2); border-radius: 14px; background: linear-gradient(180deg, #1E150A, #170F07); box-shadow: 0 0 0 6px #0D0904, 0 0 0 7px var(--line), 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 176, 0, 0.08); overflow: hidden; }
 .search { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: clamp(16px, 3vw, 28px); }
-.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.field label { font-size: 0.74rem; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber2); }
-.field label::before { content: "> "; color: var(--green); }
-.field input { width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; background: var(--bg); border: 1px solid var(--amber3); border-radius: 0; font-size: 1rem; color: var(--amber); caret-color: var(--amber); -webkit-appearance: none; appearance: none; }
-.field input:focus { border-color: var(--amber); outline: 2px solid var(--green); outline-offset: 1px; }
+:where(form[role="search"]) .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+:where(form[role="search"]) .field label { font-size: 0.74rem; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber2); }
+:where(form[role="search"]) .field label::before { content: "> "; color: var(--green); }
+:where(form[role="search"]) .field input { width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; background: var(--bg); border: 1px solid var(--amber3); border-radius: 0; font-size: 1rem; color: var(--amber); caret-color: var(--amber); -webkit-appearance: none; appearance: none; }
+:where(form[role="search"]) .field input:focus { border-color: var(--amber); outline: 2px solid var(--green); outline-offset: 1px; }
 .search .btn { justify-self: start; min-height: 48px; margin-top: 4px; }
 .term-status { display: flex; flex-wrap: wrap; margin: 0; background: var(--amber); color: var(--bg); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
 .term-status span { padding: 4px 12px; border-right: 1px solid rgba(20, 14, 6, 0.35); }
@@ -305,3 +310,7 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+/* Room at the foot of the page for the chat's launcher, which is fixed to the viewport's corner, so nothing at the
+   end of the footer stays hidden under it once the page is scrolled to its end. */
+body:not([data-apply-embed]) footer.footer::after { content: ""; display: block; height: 80px; }
