@@ -1,6 +1,6 @@
 # Generated Page Markup Reference
 
-These snapshots show the exact `<main>` HTML produced by Job Robot (captured from `site-package 2026.12.10`) so
+These snapshots show the exact `<main>` HTML produced by Job Robot (captured from `site-package 2026.12.27` previewing `starter/`) so
 designers and AI agents can write accurate CSS selectors without guessing.
 
 Your `layout.html` wraps each `<main>` inside your content container (for example `<div class="wrap page" id="page-content">`).
@@ -9,9 +9,12 @@ Your `layout.html` wraps each `<main>` inside your content container (for exampl
 
 ```html
 <main>
-  <h1>Careers at Acme Health</h1>
-  <div data-snaphop-jobsearch="" data-release="preview" data-data="search/..." data-job-links="plain">
-    <p>4 current openings</p>
+  <h1>All jobs</h1>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol><li><a href="../">Home</a></li><li aria-current="page">All jobs</li></ol>
+  </nav>
+  <div data-snaphop-jobsearch="" data-release="preview" data-data="search/..." data-job-links="plain" data-today="...">
+    <p>4 jobs</p>
     <nav aria-label="Browse jobs">
       <section>
         <h2>Jobs by location</h2>
@@ -21,24 +24,20 @@ Your `layout.html` wraps each `<main>` inside your content container (for exampl
         </ul>
         <p><a href="locations/">All locations</a></p>
       </section>
-      <section>
-        <h2>Jobs by category</h2>
-        <ul>
-          <li><a href="categories/clinical/">Clinical</a> (1)</li>
-        </ul>
-        <p><a href="categories/">All categories</a></p>
-      </section>
-      <!-- Additional sections for employment type, workplace, seniority -->
+      <!-- Sections for category, employment type, workplace and seniority level follow -->
     </nav>
     <div id="jobs">
-      <article>
+      <article class="job-card">
         <h2><a href="accessibility-sample-job.html">Registered Nurse, Night Shift</a></h2>
-        <p>Acme Health</p>
-        <p>Springfield, Illinois, United States</p>
-        <p>Full-time</p>
-        <time datetime="2026-01-01T00:00:00Z">Jan 1, 2026</time>
+        <!-- <p class="job-company"> comes here only where the role's company is not the site's own -->
+        <p class="job-place">Springfield, IL</p>
+        <p class="job-type">Full-time</p>
+        <p class="job-excerpt">Care for patients on a busy ward. Three nights a week Full training</p>
+        <time class="job-posted" datetime="2026-01-01T00:00:00Z">Posted 12 months ago</time>
+        <p class="job-view"><a href="accessibility-sample-job.html" tabindex="-1" aria-hidden="true">View job</a></p>
       </article>
       <nav aria-label="Job pages"><span>Page 1 of 1</span></nav>
+      <!-- With more pages, Previous and Next are links, or <span class="page-disabled" aria-disabled="true"> at either end -->
     </div>
   </div>
   <!-- When talent community is enabled, a <p class="talent-community"> follows the div above -->
@@ -53,10 +52,14 @@ Your `layout.html` wraps each `<main>` inside your content container (for exampl
   <h1>Jobs by location</h1>
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <ol>
+      <li><a href="../../">Home</a></li>
       <li><a href="../">All jobs</a></li>
       <li aria-current="page">Jobs by location</li>
     </ol>
   </nav>
+  <!-- On the locations page, where roles are in US states, a <section data-job-map aria-label="Job map"> with a map
+       of the states, its legend and a link per state comes first; it brings its own styles -->
+  <h2 id="job-locations">All locations</h2>
   <ul>
     <li>
       <a href="canada/">Canada</a> (1)
@@ -74,17 +77,17 @@ Your `layout.html` wraps each `<main>` inside your content container (for exampl
 </main>
 ```
 
-## 3. Job detail page (`/jobs/<id>.html`, rendered via `job.html`)
+## 3. Job detail page (`/jobs/<id>.html`, as the starter's `job.html` draws it)
 
 ```html
 <main>
   <a href="./">All jobs</a>
   <h1>Registered Nurse, Night Shift</h1>
   <p>Acme Health</p>
-  <p>Springfield, Illinois, United States</p>
+  <p>Springfield, Illinois</p>
   <dl class="facts">
     <dt>Employment type</dt><dd>Full-time</dd>
-    <dt>Posted</dt><dd><time datetime="2026-01-01">Jan 1, 2026</time></dd>
+    <dt>Posted</dt><dd><time datetime="2026-01-01" title="Jan 1, 2026">12 months ago</time></dd>
     <dt>Start date</dt><dd><time datetime="2026-02-02">Feb 2, 2026</time></dd>
     <dt>End date</dt><dd><time datetime="2027-02-01">Feb 1, 2027</time></dd>
   </dl>
@@ -103,23 +106,25 @@ Your `layout.html` wraps each `<main>` inside your content container (for exampl
     <p><strong>Languages:</strong> EN (professional)</p>
     <p><strong>Education:</strong> Associate</p>
   </section>
-  <a class="button" href="https://careers-apply.acme.com/apply/accessibility-sample-job">Apply</a>
+  <a class="button" href="https://careers-apply.acme.com/apply/accessibility-sample-job">Apply now</a>
   <section class="apply-form" id="apply" aria-labelledby="apply-form-title">
     <h2 id="apply-form-title">Apply for Registered Nurse, Night Shift</h2>
     <!-- In production on embed-capable domains, an <iframe> is inserted here alongside the fallback link -->
     <p data-snaphop-apply-link>
-      <a class="button" href="https://careers-apply.acme.com/apply/accessibility-sample-job">Apply on our application page</a>
+      <a class="button" href="https://careers-apply.acme.com/apply/accessibility-sample-job">Apply now</a>
     </p>
   </section>
+  <!-- How the site hires, its teams, benefits, common questions and stories come here where the site has them -->
   <section class="share" aria-labelledby="share-title">
     <h2 id="share-title">Share this job</h2>
-    <ul data-copy-link="https://careers.acme.com/jobs/accessibility-sample-job.html">
+    <ul data-copy-link="https://careers.acme.com/jobs/accessibility-sample-job.html?utm_source=link&amp;utm_medium=share">
       <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=..." rel="noreferrer">Share on LinkedIn</a></li>
       <li><a href="https://x.com/intent/post?url=..." rel="noreferrer">Share on X</a></li>
       <li><a href="https://www.facebook.com/sharer/sharer.php?u=..." rel="noreferrer">Share on Facebook</a></li>
       <li><a href="mailto:?subject=..." rel="noreferrer">Share by email</a></li>
     </ul>
   </section>
+  <!-- <section class="related-jobs"> comes here where the site has related roles -->
   <p><a href="accessibility-sample-job.md">Read as Markdown</a></p>
 </main>
 ```
@@ -128,11 +133,20 @@ Your `layout.html` wraps each `<main>` inside your content container (for exampl
 
 ```html
 <main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="https://careers.acme.com/">Home</a></li>
+      <li><a href="https://careers.acme.com/jobs/">All jobs</a></li>
+      <li><a href="https://careers.acme.com/jobs/accessibility-sample-job.html">Registered Nurse, Night Shift</a></li>
+      <li aria-current="page">Apply</li>
+    </ol>
+  </nav>
   <h1>Apply for Registered Nurse, Night Shift</h1>
   <div id="application-form" data-job-id="accessibility-sample-job" ...>
     <!-- Rendered client-side by /assets/apply.js:
          <form> with #form-errors, <label>, <fieldset>/<legend>, <input>, <select>, <textarea>,
-         [aria-invalid="true"], [role="alert"], <button type="submit">, <button type="button"> -->
+         [aria-invalid="true"], [role="alert"], <button type="submit">, <button type="button">;
+         a form with steps puts each in a <section class="form-step"> (see BRIEF.md, "Application steps") -->
   </div>
   <noscript>This application form requires JavaScript for secure document uploads.</noscript>
   <script type="module" src="/assets/apply.js"></script>
@@ -149,6 +163,9 @@ both `.page` and `body[data-apply-embed]`, as [`starter/static/site.css`](../sta
 ```html
 <main>
   <h1>Page not found</h1>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol><li><a href="./">Home</a></li><li aria-current="page">Page not found</li></ol>
+  </nav>
   <p>There is no page at this address. The role may have closed, or the link may be out of date.</p>
   <ul>
     <li><a href="jobs/">See all jobs</a></li>

@@ -5,8 +5,8 @@ next one -- and upload it as a Job Robot site package. The rules the package is
 checked against are all in [`BRIEF.md`](../BRIEF.md). Nothing about a tool is special-cased on upload, so what
 works in one works in all of them.
 
-[Claude Code](claude-code.md) is the supported tool: it writes the package as files, checks it on every save,
-previews it with Job Robot's own pages around it, and uploads it from the same session. Any other tool can produce a
+[Claude Code](claude-code.md) and [Codex](codex.md) are the supported tools: each writes the package as files,
+checks it on every save, previews it with Job Robot's own pages around it, and uploads it from the same session. Any other tool can produce a
 package that passes, since the same checks decide, and this page is how. Its problems are not ones we fix for it.
 
 ## What you need

@@ -119,6 +119,11 @@ code { font-family: var(--font-m); font-size: 0.95em; }
 /* The listing: inside the search's own element, the count, the ways to browse, then the jobs and their pages. */
 .page [data-snaphop-jobsearch] { margin-top: 1.75rem; }
 .page [data-snaphop-jobsearch] > p { font-family: var(--font-m); font-weight: 500; font-size: 0.875rem; color: var(--muted); margin-top: 0; }
+/* The job map and the job search are drawn light by default; on this dark page they take its colors. */
+[data-job-map] { --primary: var(--cyan); --accent: var(--cyan); }
+[data-snaphop-jobsearch]::part(heading) { color: var(--text); }
+[data-snaphop-jobsearch]::part(interpretation) { color: var(--muted); }
+[data-snaphop-jobsearch]::part(status) { background: #ffffff; }
 .page nav[aria-label="Browse jobs"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 12px; margin: 1.25rem 0 1.75rem; }
 .page nav[aria-label="Browse jobs"] section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px 22px; }
 .page nav[aria-label="Browse jobs"] h2 { font-family: var(--font-m); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.16em; line-height: 1.4; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
@@ -226,13 +231,13 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
 }
 .hero-lede { margin: 0; max-width: 560px; font-size: clamp(1.0625rem, 1.9vw, 1.25rem); color: var(--muted); }
 .search { margin-top: 34px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 8px; border-radius: var(--r-lg); box-shadow: var(--shadow); max-width: 720px; }
-.field { display: flex; align-items: center; min-width: 0; min-height: 56px; border-radius: var(--r); }
-.field:focus-within { background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.6); }
-.field input { width: 100%; min-width: 0; min-height: 52px; padding: 0 14px 0 44px; border: 0; border-radius: var(--r); background-color: transparent; background-repeat: no-repeat; background-position: 14px center; background-size: 20px 20px; font-size: 1rem; color: var(--text); }
-.field--term input { background-image: url("img/search.svg"); }
-.field--place input { background-image: url("img/pin.svg"); }
-.field input::placeholder { color: var(--muted); opacity: 1; }
-.field input:focus-visible { outline-offset: -2px; border-radius: var(--r); }
+:where(form[role="search"]) .field { display: flex; align-items: center; min-width: 0; min-height: 56px; border-radius: var(--r); }
+:where(form[role="search"]) .field:focus-within { background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.6); }
+:where(form[role="search"]) .field input { width: 100%; min-width: 0; min-height: 52px; padding: 0 14px 0 44px; border: 0; border-radius: var(--r); background-color: transparent; background-repeat: no-repeat; background-position: 14px center; background-size: 20px 20px; font-size: 1rem; color: var(--text); }
+:where(form[role="search"]) .field--term input { background-image: url("img/search.svg"); }
+:where(form[role="search"]) .field--place input { background-image: url("img/pin.svg"); }
+:where(form[role="search"]) .field input::placeholder { color: var(--muted); opacity: 1; }
+:where(form[role="search"]) .field input:focus-visible { outline-offset: -2px; border-radius: var(--r); }
 .search .btn { min-height: 56px; padding: 0 28px; }
 .hero-hint { margin: 18px 0 0; font-size: 0.875rem; }
 .hero-hint a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
@@ -292,9 +297,9 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
 }
 @media (min-width: 44rem) {
   .search { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; border-radius: 999px; padding: 8px 8px 8px 10px; }
-  .field, .field input, .field input:focus-visible { border-radius: 999px; }
-  .field + .field { border-left: 1px solid var(--line); }
-  .field + .field:focus-within { border-left-color: transparent; }
+  :where(form[role="search"]) .field, :where(form[role="search"]) .field input, :where(form[role="search"]) .field input:focus-visible { border-radius: 999px; }
+  :where(form[role="search"]) .field + .field { border-left: 1px solid var(--line); }
+  :where(form[role="search"]) .field + .field:focus-within { border-left-color: transparent; }
 }
 @media (min-width: 60rem) {
   .role-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -309,3 +314,7 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   .btn-primary:hover, .button:hover, .role-card:hover, .role-card:focus-within, .team-card:hover, .team-card:focus-within, .page #jobs > article:hover, .page main > article:hover { transform: none; }
 }
+
+/* Room at the foot of the page for the chat's launcher, which is fixed to the viewport's corner, so nothing at the
+   end of the footer stays hidden under it once the page is scrolled to its end. */
+body:not([data-apply-embed]) footer.footer::after { content: ""; display: block; height: 80px; }

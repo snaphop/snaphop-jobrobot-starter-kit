@@ -17,7 +17,9 @@ listing, job pages and application form into, and any pages of the employer's ow
 2. After each change, read what it printed, or run `./site-package check package --no-browser --json`
    yourself, and fix every line it reports before you go on. A change is done when the package is valid.
 3. Keep `<header>` and `<footer>` markup in sync between `layout.html` and every content page (`index.html`,
-   `about/index.html`, etc.) whenever you change navigation or branding.
+   `about/index.html`, etc.) whenever you change navigation or branding. Leave out the layout's own slots,
+   such as `{{jobAlerts}}` and `{{pageViews}}`: a content page receives none of them, and one copied there is
+   published as written. Keep each page's own `aria-current="page"`.
 4. Look at the result: the preview serves your own pages at `/`, the job listing at `/jobs/`, a job at
    `/jobs/accessibility-sample-job.html` and the application form at `/apply/accessibility-sample-job`. Check them at
    320 and at 1280 pixels wide if you can open a browser.

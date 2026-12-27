@@ -275,3 +275,7 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } .btn:hover, .button:hover, .role-card:hover, .team-card:hover, .browse-links a:hover, .page #jobs > article:hover, .page main > article:hover { transform: none; } }
+
+/* Room at the foot of the page for the chat's launcher, which is fixed to the viewport's corner, so nothing at the
+   end of the footer stays hidden under it once the page is scrolled to its end. */
+body:not([data-apply-embed]) footer.foot::after { content: ""; display: block; height: 80px; }

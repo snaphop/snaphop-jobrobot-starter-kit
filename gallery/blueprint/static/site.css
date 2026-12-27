@@ -252,3 +252,7 @@ body[data-apply-embed] input[type="file"] { min-width: 0; }
   .logo-word b { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; animation: none !important; transition: none !important; } .btn:hover, .button:hover, .role-card:hover, .team-card:hover, .browse-links a:hover { transform: none; } }
+
+/* Room at the foot of the page for the chat's launcher, which is fixed to the viewport's corner, so nothing at the
+   end of the footer stays hidden under it once the page is scrolled to its end. */
+body:not([data-apply-embed]) footer.site-footer::after { content: ""; display: block; height: 80px; }

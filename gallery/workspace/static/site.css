@@ -245,13 +245,13 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
 .prop dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .lead { margin: 6px 0 18px; max-width: 66ch; font-size: clamp(1.0625rem, 2vw, 1.1875rem); line-height: 1.6; }
 .search { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; max-width: 51.25rem; padding: 8px; border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); box-shadow: 0 1px 2px rgba(15, 15, 15, 0.04); }
-.field { display: flex; align-items: center; min-width: 0; min-height: 46px; border-radius: var(--r); }
-.field + .field { border-top: 1px solid var(--line); }
-.field input { width: 100%; min-width: 0; height: 44px; border: 0; border-radius: var(--r); background-color: transparent; background-repeat: no-repeat; background-position: 12px center; background-size: 18px 18px; padding: 0 12px 0 40px; font-size: 0.9375rem; color: var(--text); }
-.field input:focus { background-color: #F6F6F4; }
-.field--term input { background-image: url("img/search.svg"); }
-.field--place input { background-image: url("img/pin.svg"); }
-.field input::placeholder { color: var(--muted); opacity: 1; }
+:where(form[role="search"]) .field { display: flex; align-items: center; min-width: 0; min-height: 46px; border-radius: var(--r); }
+:where(form[role="search"]) .field + .field { border-top: 1px solid var(--line); }
+:where(form[role="search"]) .field input { width: 100%; min-width: 0; height: 44px; border: 0; border-radius: var(--r); background-color: transparent; background-repeat: no-repeat; background-position: 12px center; background-size: 18px 18px; padding: 0 12px 0 40px; font-size: 0.9375rem; color: var(--text); }
+:where(form[role="search"]) .field input:focus { background-color: #F6F6F4; }
+:where(form[role="search"]) .field--term input { background-image: url("img/search.svg"); }
+:where(form[role="search"]) .field--place input { background-image: url("img/pin.svg"); }
+:where(form[role="search"]) .field input::placeholder { color: var(--muted); opacity: 1; }
 .callout { display: flex; gap: 12px; margin: 18px 0 0; padding: 16px 18px; border-radius: var(--r); background: var(--c-grey); }
 .callout .icon { width: 22px; height: 22px; margin-top: 1px; color: #7A5510; }
 .callout p { margin: 0; max-width: 70ch; }
@@ -301,7 +301,7 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
 
 @media (min-width: 40rem) {
   .search { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; }
-  .field + .field { border-top: 0; border-left: 1px solid var(--line); border-radius: 0 var(--r) var(--r) 0; }
+  :where(form[role="search"]) .field + .field { border-top: 0; border-left: 1px solid var(--line); border-radius: 0 var(--r) var(--r) 0; }
   .prop { grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); }
   .page-icon { width: 84px; height: 84px; margin-top: -46px; }
   .role-card { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
@@ -329,3 +329,7 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+/* Room at the foot of the page for the chat's launcher, which is fixed to the viewport's corner, so nothing at the
+   end of the footer stays hidden under it once the page is scrolled to its end. */
+body:not([data-apply-embed]) footer.footer::after { content: ""; display: block; height: 80px; }

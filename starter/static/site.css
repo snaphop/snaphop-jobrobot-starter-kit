@@ -65,8 +65,18 @@ code { font-size: 0.95em; }
 .page article time { color: var(--muted); font-size: 0.95rem; }
 .page nav[aria-label="Job pages"], .page main > nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 2rem; font-weight: 600; }
 .page main nav[aria-label="Job pages"] ul, .page main > nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
-/* A job: back link, title, company, facts, description, requirements, apply, share links, its Markdown. */
+.page article .job-view { margin-top: 0.5rem; font-weight: 600; }
+/* A listing's way to a page that does not exist: shown, but disabled. */
+.page main nav [aria-disabled="true"] { color: var(--muted); opacity: 0.6; cursor: not-allowed; }
+/* The trail above a listing of a facet and above a job: All jobs, then where you are. */
+.page main > nav.breadcrumb { margin: 0 0 1rem; font-weight: 400; }
+.page main > nav.breadcrumb ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+.page main > nav.breadcrumb li + li::before { content: "/"; margin-right: 0.5rem; color: var(--muted); }
+/* A job: its trail, title, company, facts, description, requirements, apply, share links, related jobs, its Markdown. */
 .page main > a:first-child { display: inline-block; margin-bottom: 1rem; font-weight: 600; }
+.page section.related-jobs ul { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.page section.related-jobs small { color: var(--muted); margin-left: 0.5rem; }
+.page section.related-jobs .job-brief { margin: 0.25rem 0 0; color: var(--muted); }
 .page main > section { margin: 2rem 0; }
 .page main > section > h2:first-child { margin-top: 0; font-size: 1.2rem; }
 .page main > section.share > ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }

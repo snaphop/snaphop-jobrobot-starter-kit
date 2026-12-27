@@ -39,6 +39,8 @@
   --r-lg: 28px;
   --gutter: 16px;
   --tabbar-h: 68px;
+  /* The chat's launcher sits above the tab bar, which would otherwise hide its last tab. */
+  --snaphop-assist-bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom));
   --shadow-1: 0 1px 2px rgba(31, 41, 55, 0.05), 0 1px 1px rgba(31, 41, 55, 0.03);
   --shadow-2: 0 10px 30px -12px rgba(31, 41, 55, 0.25);
   --ring: 0 0 0 3px rgba(30, 58, 138, 0.16);
@@ -316,6 +318,7 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
 }
 @media (min-width: 68.75rem) {
   html { scroll-padding-bottom: 0; }
+  :root { --snaphop-assist-bottom: 20px; }
   body:not([data-apply-embed]) { display: grid; grid-template-columns: 240px minmax(0, 1fr); max-width: 1560px; margin: 0 auto; padding-bottom: 0; }
   .site-header { grid-column: 1; grid-row: 1 / span 2; align-self: start; position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #ffffff; border-right: 1px solid var(--line); }
   .header-inner { flex-direction: column; align-items: stretch; gap: 22px; min-height: 0; padding: 24px 18px; }
@@ -342,3 +345,7 @@ body[data-apply-embed] p { margin: 0.75rem 0; }
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   .btn:active, .button:active, .role-card:hover, .team-card:hover, .page #jobs > article:hover, .page main > article:hover { transform: none; }
 }
+
+/* Room at the foot of the page for the chat's launcher, which is fixed to the viewport's corner, so nothing at the
+   end of the footer stays hidden under it once the page is scrolled to its end. */
+body:not([data-apply-embed]) footer.footer::after { content: ""; display: block; height: 80px; }

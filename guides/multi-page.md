@@ -38,7 +38,8 @@ function walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) files.push(...walk(full));
-    else if (entry.name.endsWith(".html") && entry.name !== "job.html") files.push(full);
+    // layout.html keeps its own header and footer (see below); job.html has none.
+    else if (entry.name.endsWith(".html") && !["job.html", "layout.html"].includes(entry.name)) files.push(full);
   }
   return files;
 }
@@ -57,3 +58,12 @@ for (const file of walk("package")) {
 
 Run `node sync-chrome.mjs` after editing a partial. Because `package/` still holds plain static HTML, `dev.mjs`,
 `./site-package check`, and `./site-package pack` work unchanged.
+
+Two things stay by hand:
+
+- **`layout.html`.** Its footer holds the layout's own slots, such as `{{jobAlerts}}` and `{{pageViews}}`. A content
+  page receives none of them, and one copied into a content page is published as written. So keep them out of the
+  partials, which the script skips the layout for, and copy any other change to the header or footer into
+  `layout.html` yourself.
+- **The current page.** The header is copied as it is, so a partial can't mark which page is open. Leave
+  `aria-current="page"` out of the partial, and add it to the page's own link after each sync if you use it.

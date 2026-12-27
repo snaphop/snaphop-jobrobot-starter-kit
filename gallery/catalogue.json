@@ -5,8 +5,8 @@
       "id": "horizon",
       "name": "Horizon",
       "description": "A clean, modern site in indigo on white, with a wide search bar.",
-      "version": 1,
-      "sha256": "87f43a5cdf12e4b27fbd9e526744e3ec0748e3d11f0e6a93caf50f63ad87fa19",
+      "version": 2,
+      "sha256": "64b4da8ba2ab66f45dab4f472eebe268b6b2acfc8067a11affe13bc2e0fc5977",
       "colors": [
         "#ffffff",
         "#0e1124",
@@ -27,14 +27,18 @@
         "static/img/pin.svg",
         "static/img/search.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "2de0a1bd93f29c5a5d844e7539938f87f29d2cea9f846c4750e0b09866e227e9",
+        "capturedFrom": "64b4da8ba2ab66f45dab4f472eebe268b6b2acfc8067a11affe13bc2e0fc5977"
+      }
     },
     {
       "id": "blueprint",
       "name": "Blueprint",
       "description": "A bold technical look: ink borders, square corners and signal orange.",
-      "version": 1,
-      "sha256": "c49454ab725124a9bdb5f32d7859e838f37d21497d5362426b8d76d6f3a3577c",
+      "version": 2,
+      "sha256": "98b37f356ca1250573d811df727090bbca935b554e4ab8b8c70c2c52f68edf77",
       "colors": [
         "#ffffff",
         "#0a0a0a",
@@ -55,14 +59,18 @@
         "static/home.js",
         "static/img/drawing.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "929963575f44a633b11d6d60d9d96e8246082a4014c95bbed8ae8876edfbbd9a",
+        "capturedFrom": "98b37f356ca1250573d811df727090bbca935b554e4ab8b8c70c2c52f68edf77"
+      }
     },
     {
       "id": "care",
       "name": "Care",
       "description": "A warm, friendly site in teal and coral with rounded shapes.",
-      "version": 1,
-      "sha256": "38310345e25f16ba4ab015ddc66d14d24a2301a9cb9598d20ae5c19f8fdf3847",
+      "version": 2,
+      "sha256": "7b877ee77042af09449e2aa6c233fec20ae058d0e6c2d65d8990314590752bdc",
       "colors": [
         "#fffdfb",
         "#15302c",
@@ -82,14 +90,18 @@
         "static/img/hero.svg",
         "static/img/squiggle.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "35105b7901939b352d415870ba5fd7d89962a3bd8c4c8ca75af5e5316e87d80d",
+        "capturedFrom": "7b877ee77042af09449e2aa6c233fec20ae058d0e6c2d65d8990314590752bdc"
+      }
     },
     {
       "id": "daylight",
       "name": "Daylight",
       "description": "A warm paper site under a night-sky hero, with serif accents.",
-      "version": 1,
-      "sha256": "96a3a2d464d9ded37483efb4a2fd425789fea8b31349d7db7d40580337e76af4",
+      "version": 2,
+      "sha256": "19e81e98e14215179207194af6d96258d9e7cdcdbc8a8a9e7d9b3128976768b3",
       "colors": [
         "#f6f2ea",
         "#17142b",
@@ -110,14 +122,18 @@
         "static/img/horizon.svg",
         "static/img/stars.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "d2b85e5a62e62e45850c8c2bfc4a67df902c53e8a522f6af6f83ee33fddcb9a5",
+        "capturedFrom": "19e81e98e14215179207194af6d96258d9e7cdcdbc8a8a9e7d9b3128976768b3"
+      }
     },
     {
       "id": "noir",
       "name": "Noir",
       "description": "A dark, dramatic site with huge headlines and one lime accent.",
-      "version": 1,
-      "sha256": "895c6455efb618a4d756a55b4b480c86c83a473e54a4c0ce23d3cd5aab4ba567",
+      "version": 2,
+      "sha256": "652c9476dbcf630493038e4a2356c785f93c1374aaeea227d154cce0a0553d6b",
       "colors": [
         "#0b0b0c",
         "#f2f0ea",
@@ -138,14 +154,18 @@
         "static/home.js",
         "static/img/grain.png",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "11827a85ef6893ed759b81784246e8dd6184894dc9768827fda615e109c77019",
+        "capturedFrom": "652c9476dbcf630493038e4a2356c785f93c1374aaeea227d154cce0a0553d6b"
+      }
     },
     {
       "id": "playground",
       "name": "Playground",
       "description": "A playful site in cream and candy colors with chunky buttons.",
-      "version": 1,
-      "sha256": "228cdca3ab45767a9b85b02dfb987607a941022c19ea9d599a309c2525666233",
+      "version": 2,
+      "sha256": "0cc9b5fa556373e9f8daf077cb8e879489102ff29f8f60e8f1e82320df5b61c1",
       "colors": [
         "#fff8ee",
         "#1e1b2e",
@@ -165,14 +185,18 @@
         "static/home.js",
         "static/img/hero-art.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "cdccbb722bd7d72aba5335dbd4bb541bc5a3950e5d87eae71ce0616255ae3844",
+        "capturedFrom": "0cc9b5fa556373e9f8daf077cb8e879489102ff29f8f60e8f1e82320df5b61c1"
+      }
     },
     {
       "id": "gazette",
       "name": "Gazette",
       "description": "A newspaper look: serif headlines, ruled columns and classified notices.",
-      "version": 1,
-      "sha256": "400a0b39677c3bf75667ff0a1606864f5e64dde64743cd471b3e37b3330840cb",
+      "version": 2,
+      "sha256": "5cec3de07b907900965f4b3e8508fcdeb0eba368d921af08c24e60588cf3028c",
       "colors": [
         "#f4f1ea",
         "#16130f",
@@ -193,14 +217,18 @@
         "static/home.js",
         "static/img/cover.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "06cd15aa3780f19f0db4656d553e6cdd1cdc87f1e79f8eadbf575e85b05115e6",
+        "capturedFrom": "5cec3de07b907900965f4b3e8508fcdeb0eba368d921af08c24e60588cf3028c"
+      }
     },
     {
       "id": "voyage",
       "name": "Voyage",
       "description": "An elegant site in midnight navy and gold with a serif hero.",
-      "version": 1,
-      "sha256": "6595a6d55fa5e08fd7ca929e0248dbb3dcde1d47f2c09e26b4dd7fbf7de3a184",
+      "version": 2,
+      "sha256": "6119b626071f29816b879312f2c68c00fea2432f9053c90b709febe042979548",
       "colors": [
         "#f7f3ec",
         "#1a2331",
@@ -223,14 +251,18 @@
         "static/img/pin.svg",
         "static/img/search.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "4635f519031c77871693a49a843b0e8130bcc97015eb1031d1b44b68633141e8",
+        "capturedFrom": "6119b626071f29816b879312f2c68c00fea2432f9053c90b709febe042979548"
+      }
     },
     {
       "id": "local",
       "name": "Local",
       "description": "An app-like site in orange and deep blue, built for phones first.",
-      "version": 1,
-      "sha256": "7e320423dc4a74ac39b1cf8e575b5733a6137329fad665b4925f161a46a13818",
+      "version": 2,
+      "sha256": "7478137b49e354d40d33b70b12edd178b679fd2e426eb4a505d7f1b89be1729e",
       "colors": [
         "#f5f4f1",
         "#1f2937",
@@ -254,14 +286,18 @@
         "static/img/search.svg",
         "static/img/team.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "89abef1dea20f437e352d145555ee5b0c260eacfa1b720fd8648df3d074fda8e",
+        "capturedFrom": "7478137b49e354d40d33b70b12edd178b679fd2e426eb4a505d7f1b89be1729e"
+      }
     },
     {
       "id": "nebula",
       "name": "Nebula",
       "description": "A dark site under a starfield, with glowing violet and cyan accents.",
-      "version": 1,
-      "sha256": "ac4455906f2b65a392f91b1917b6d998c941026219496660249665f346050ff8",
+      "version": 2,
+      "sha256": "cbb555ce99c2e3f41931ad6d1d1cc1db8add723af77609b72624f7e10a260a9a",
       "colors": [
         "#070816",
         "#ecedff",
@@ -284,14 +320,18 @@
         "static/img/pin.svg",
         "static/img/search.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "fb51b69bd60c8ec8b0e3a3c5dfe7e845b4f51526ebdc00fb4a0795c3327b2d8c",
+        "capturedFrom": "cbb555ce99c2e3f41931ad6d1d1cc1db8add723af77609b72624f7e10a260a9a"
+      }
     },
     {
       "id": "momentum",
       "name": "Momentum",
       "description": "An energetic site in cobalt and tangerine with bold geometric shapes.",
-      "version": 1,
-      "sha256": "202ec7fcea1be38245a5d9329dee9af06b98e95d1e0f504eeb20396754c619c6",
+      "version": 2,
+      "sha256": "644569d5e9e57fc60c54529a142c319d928a40a0811bd50deee4e55334681dc6",
       "colors": [
         "#f3eee6",
         "#0e1430",
@@ -311,14 +351,18 @@
         "static/img/hero-art.svg",
         "static/img/mark.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "9998ebbb4aa7414c534b155b7c62fc511a6712dc231bbcb48110bf86b418edeb",
+        "capturedFrom": "644569d5e9e57fc60c54529a142c319d928a40a0811bd50deee4e55334681dc6"
+      }
     },
     {
       "id": "console",
       "name": "Console",
       "description": "A retro terminal: amber text on black with pixel headlines.",
-      "version": 1,
-      "sha256": "2fccf88404c9bdcf35aceff860964c312c9578ba0df6b21481fac713ee7641ef",
+      "version": 2,
+      "sha256": "9db144bbfa3eb099e4f368126e3efa914dce46aed8bd4abd81b52b18132ee424",
       "colors": [
         "#140e06",
         "#ffb000",
@@ -337,14 +381,18 @@
         "static/home.js",
         "static/img/mark.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "7a0eff0bc39bd33db19b1e9821d269d8d76fb0341e214af2163391adfb04d5f6",
+        "capturedFrom": "9db144bbfa3eb099e4f368126e3efa914dce46aed8bd4abd81b52b18132ee424"
+      }
     },
     {
       "id": "ma",
       "name": "Ma",
       "description": "A quiet, spacious site on washi paper with ink and vermilion.",
-      "version": 1,
-      "sha256": "a427708be0e5012a0e884b755fa03017a10eae8932b5f1986eac07fc354660a0",
+      "version": 2,
+      "sha256": "01d17efaa93d7e609af32d8b617e8007351947817a246f8f030ebe765a7aaabc",
       "colors": [
         "#f5f2ea",
         "#1c1c1c",
@@ -366,14 +414,18 @@
         "static/img/enso.svg",
         "static/img/washi.png",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "a4b4f700c2778133fddea6be10073ab9c68b60c4ca0065053ed1b77283525a34",
+        "capturedFrom": "01d17efaa93d7e609af32d8b617e8007351947817a246f8f030ebe765a7aaabc"
+      }
     },
     {
       "id": "groove",
       "name": "Groove",
       "description": "A seventies look in cream, mustard and rust, with ticket-stub roles.",
-      "version": 1,
-      "sha256": "b5401e699ac1a6693a982077ec77341ded46c7c01a1b9b124d9665ee15c614c2",
+      "version": 2,
+      "sha256": "0bd44752ed318413ce5de116a90a0097f6a4cdc96e476515b9c67b00251702ff",
       "colors": [
         "#f6ebd9",
         "#3b2416",
@@ -402,14 +454,18 @@
         "static/img/stripes.svg",
         "static/img/wave.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "343ade94712dea42a0d8e7c649ca268ca09828e8ee708ccc952b0765fbbc9c41",
+        "capturedFrom": "0bd44752ed318413ce5de116a90a0097f6a4cdc96e476515b9c67b00251702ff"
+      }
     },
     {
       "id": "bento",
       "name": "Bento",
       "description": "Rounded white tiles on soft grey, with a green accent.",
-      "version": 1,
-      "sha256": "529079abc4d4c16d15274378c5fe364529ea4288f35f7c12fc73c9d300ce7b41",
+      "version": 2,
+      "sha256": "8cee5d646a3cd3dc470c4200160e3b31c82bdc073ec340538ade1e696d7efbe4",
       "colors": [
         "#f5f5f7",
         "#1d1d1f",
@@ -430,14 +486,18 @@
         "static/img/hero-art.svg",
         "static/img/mark.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "465b46abdb350044955820faa2dd31a730f0fb7938ccacd864a4e6a4c7c0088a",
+        "capturedFrom": "8cee5d646a3cd3dc470c4200160e3b31c82bdc073ec340538ade1e696d7efbe4"
+      }
     },
     {
       "id": "concierge",
       "name": "Concierge",
       "description": "A friendly chat-style site in lavender with a violet gradient.",
-      "version": 1,
-      "sha256": "26f7b55880cba77a418a4943127acc07eea7596fe67c879d058a48cd48bb5169",
+      "version": 3,
+      "sha256": "e6db2fc9bfb2202a053ea7f95b63a9579bf3ea4c99d169f1572fbeccb440672d",
       "colors": [
         "#f7f5ff",
         "#2b1b3d",
@@ -457,14 +517,18 @@
         "static/img/mark.svg",
         "static/img/orb.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "0662e0b104b1b94595b07fa0bcef31ff137b675d879134fb49deac7682db58d7",
+        "capturedFrom": "e6db2fc9bfb2202a053ea7f95b63a9579bf3ea4c99d169f1572fbeccb440672d"
+      }
     },
     {
       "id": "swipe",
       "name": "Swipe",
       "description": "A loud sticker look in blue, pink and lemon with thick outlines.",
-      "version": 1,
-      "sha256": "53a2d6ae81f1344b80a6a60d107788ba18fd387aeffe6d0454ff454cbeacb1fe",
+      "version": 2,
+      "sha256": "b1d07377929e262ee88bf0038b45cc94f12707f1700f795a6e8ff77c8a0d7163",
       "colors": [
         "#ffffff",
         "#0b0b0f",
@@ -489,14 +553,18 @@
         "static/img/pin.svg",
         "static/img/search.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "ba74f14558fa7d593796ef8257e324ac3767e39f812ffc011f77ea288737623c",
+        "capturedFrom": "b1d07377929e262ee88bf0038b45cc94f12707f1700f795a6e8ff77c8a0d7163"
+      }
     },
     {
       "id": "scrapbook",
       "name": "Scrapbook",
       "description": "A handmade look on kraft paper, with pinned cards and handwriting.",
-      "version": 1,
-      "sha256": "7de88ae3c70bc37f0657264b642ec5766fc8f36560715cba37d7eb2d796f37d0",
+      "version": 3,
+      "sha256": "f592b0deeadbfc5cb2b24002bde528d7251ea7be4dc97f6b7e853782d59e13dc",
       "colors": [
         "#d9c3a0",
         "#2d2a26",
@@ -522,14 +590,18 @@
         "static/img/tear-paper.svg",
         "static/img/uline.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "83fbb48b4154e0abf7b396204bea5f100254041c9f80ec455be025abc3c85fdb",
+        "capturedFrom": "f592b0deeadbfc5cb2b24002bde528d7251ea7be4dc97f6b7e853782d59e13dc"
+      }
     },
     {
       "id": "isometric",
       "name": "Isometric",
       "description": "A soft mint site with clay cards and an isometric campus scene.",
-      "version": 1,
-      "sha256": "51b71fa8963abda6ebe240d87d807347f8ea102d2946484fbfd5b9f5248ca131",
+      "version": 2,
+      "sha256": "e0ae529aed026e372707b1eefb1d05011996a9a0e8f814e4af76f5dfe49e2e4d",
       "colors": [
         "#e8f6f3",
         "#1e293b",
@@ -554,14 +626,18 @@
         "static/img/roofline.svg",
         "static/img/search.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "1987bc91ca7751be9b8f9c82fdf238c030e35d8234aa6909202c11b22e00fc6f",
+        "capturedFrom": "e0ae529aed026e372707b1eefb1d05011996a9a0e8f814e4af76f5dfe49e2e4d"
+      }
     },
     {
       "id": "workspace",
       "name": "Workspace",
       "description": "A document-workspace look: a sidebar of pages, properties and rows.",
-      "version": 1,
-      "sha256": "3234de2c2144eb0703add6cd3e66642ed5537adf4315aa326aa472ae52ac8bef",
+      "version": 2,
+      "sha256": "2565ee440211b7d2fd8d5d9ed4c65d9eb9a1f93523ac0a0735e09330ca39206c",
       "colors": [
         "#fbfbfa",
         "#37352f",
@@ -587,7 +663,11 @@
         "static/img/search.svg",
         "static/img/team.svg",
         "static/site.css"
-      ]
+      ],
+      "preview": {
+        "sha256": "436cd864631f1a043031b7baf8df6245603f1413c05076cca7d72df8807bc547",
+        "capturedFrom": "2565ee440211b7d2fd8d5d9ed4c65d9eb9a1f93523ac0a0735e09330ca39206c"
+      }
     }
   ]
 }

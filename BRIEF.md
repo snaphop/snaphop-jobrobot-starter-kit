@@ -47,8 +47,11 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
   | `{{title}}` | in `<title>`, which the layout must have, and anywhere else text goes: in an element's text, or in a `title`, `alt`, `aria-label` or `content` attribute. Not in a link, a style, a class, an attribute's name or a comment | the page's title, written as below |
   | `{{company}}` | wherever `{{title}}` may stand, as often as wanted | the employer's name |
   | `{{base}}` | optional; only at the start of an `<a href>` or a `content` attribute, followed by nothing or by `/`, `?` or `#` | the site's public address, such as `https://careers.acme.com` or `https://acme.com/careers`, with no slash at the end |
+  | `{{pageViews}}` | optional; at most once, in an element's text inside `<body>`, such as the footer's, and not inside a link | where the site counts its page views, a link, `<a href="...page-views.html">Page counts</a>`, to the page that says what is counted; where it doesn't, nothing. Write it where an empty slot leaves nothing behind, such as at the end of a sentence in the footer, not as the only thing in a list item |
+  | `{{jobAlerts}}` | optional; as `{{pageViews}}`: at most once, in an element's text inside `<body>`, and not inside a link | where the site offers job alerts, a link, `<a href="https://...-apply.../alerts/">Get job alerts</a>`, to the sign-up on the apply hostname; where it doesn't, nothing. Write it where an empty slot leaves nothing behind, as `{{pageViews}}` |
 
-  The layout's `<title>` must include both `{{title}}` and `{{company}}`, for example:
+  The layout's `<title>` must include `{{title}}`, and should name the employer with `{{company}}` beside it, for
+  example:
 
   ```html
   <title>{{title}} | {{company}}</title>
@@ -81,23 +84,71 @@ Everything else is assets: stylesheets, images and fonts, referenced by relative
   career hostname's first label with `-apply` added: `https://careers-apply.acme.com/assist/` beside
   `https://careers.acme.com/`. Leave the link out if they do not offer it, because the
   page is not there until they do. Do not build a chat box of your own: the assistant is a page the product serves.
-- If the employer offers job alerts, link to them at `/alerts/` on the same **apply hostname**:
-  `https://careers-apply.acme.com/alerts/`, with words such as "Get job alerts". A candidate sets one up there by
-  describing the work they want, with no account, and the product emails them new roles that match. Leave the link
-  out if they do not offer alerts, because the page is not there until they do. Do not build a sign-up form of your
-  own: the alert, its address and its confirmation are the product's, on the apply hostname.
+  Where they offer it, every page also gets its launcher, a button in the bottom right corner that the product adds
+  before `</body>`: leave that corner free of anything a candidate must reach, or move the launcher with
+  `--snaphop-assist-bottom` and `--snaphop-assist-right` on `:root` (its font is `--snaphop-assist-font`). On a page of
+  your own it opens the chat in a panel where `package.json` lists the apply origin under `hosts.frames`, and is a link
+  to `/assist/` otherwise.
+- The launcher, its panel and the chat take the site's own look: its colors, typeface, heading style and button
+  corners, read from your stylesheets when the site publishes. To say them exactly, set any of these custom properties
+  on `:root`: `--sh-chat-primary` and `--sh-chat-on-primary` (the launcher, the panel's header and the candidate's
+  messages, and the text on them), `--sh-chat-accent` (links and the focus ring), `--sh-chat-text` and
+  `--sh-chat-surface`, each a hex color; `--sh-chat-font` and `--sh-chat-heading-font`, a font stack whose first family
+  is one your pages use; and `--sh-chat-radius` and `--sh-chat-button-radius`, in pixels. Anything else in them is
+  ignored. Colors that would not read are adjusted. A face you serve from your own files is used in the chat too; one
+  from a font service is used on your pages and falls back to a similar face in the chat, so name a fallback of the
+  same kind (a serif for a serif) after it. The chat's main color is read from your main button's solid fill, and a
+  gradient has none: beside a gradient, set a `background-color` the browser draws beneath it, or `--sh-chat-primary`.
+  The panel's header shows the logo uploaded in Site settings, not a file of your package.
+- Write `{{jobAlerts}}` in the layout's footer, so every page links to job alerts once the employer offers them. It
+  becomes a link to `/alerts/` on the **apply hostname**, such as `https://careers-apply.acme.com/alerts/`, worded
+  "Get job alerts", and nothing while they don't, because the page is not there until they do. A candidate sets
+  one up there by describing the work they want, with no account, and the product emails them new roles that match.
+  On a content page of your own, which receives no slot, link that address by hand only if they offer alerts. Do not
+  build a sign-up form of your own: the alert, its address and its confirmation are the product's, on the apply
+  hostname.
 - Style the generated markup. It uses plain elements. The listing is `<main>` with an `<h1>`, then the search's own
   `<div data-snaphop-jobsearch>`, holding a `<p>` with the count, a `<nav aria-label="Browse jobs">` of `<section>`s,
-  and `<div id="jobs">` with one `<article>` per job -- an `<h2>` with the link, a paragraph for each fact and a
-  `<time>` -- then a `<nav aria-label="Job pages">`. Where the site has a talent community, a
+  and `<div id="jobs">` with one `<article class="job-card">` per job -- an `<h2>` with the link, then a paragraph for
+  each fact it states: the company only where it is not the site's own (`job-company`), the place as "Bensenville, IL"
+  (`job-place`, absent for a role with none), the employment type beside it (`job-type`) -- then how long ago it was posted, "Posted 5 weeks
+  ago" as of the release, in a `<time class="job-posted">` whose `datetime` is the exact time, and a "View job" paragraph (`job-view`) whose link repeats the title's for the eye
+  alone -- then a `<nav aria-label="Job pages">`, whose Previous on the first page and Next on the last are a
+  `<span class="page-disabled" aria-disabled="true">` rather than a link: style them as disabled. Style the card's parts by these classes, not by their position: a
+  part a role does not have, such as its place, is left out rather than left empty. Where the site has a talent community, a
   `<p class="talent-community">` with its link follows that `<div>`, outside it. When a visitor searches, the search
   draws its results in that `<div>` in its own design; on dark themes, set `color-scheme: dark;` on `:root` so native
-  form controls and embedded widgets match your palette. A job page is `<main>` with a back link, an `<h1>`, the company, a paragraph for each fact
-  as `<strong>` and its value, the description, a `<section>` of what the role requires, `<a class="button">` to apply,
+  form controls and embedded widgets match your palette. A job page is `<main>` with a `<nav class="breadcrumb">` (All jobs, then the role), an `<h1>`, the company, a paragraph for each fact
+  as `<strong>` and its value (each date a `<time>`, "Updated" among them where the role changed after it was posted),
+  the description, a `<section>` of what the role requires, `<a class="button">` to apply,
   a `<section class="share">` of share links, and a link to its Markdown; to draw it in your own markup instead, add
   `job.html` (below). The apply form is a
   `<form>` with `<label>`s, `<fieldset>`s, inputs and a `<button type="submit">`, with `#form-errors` and
-  `[role="alert"]` for errors. The starter's stylesheet covers all of it under the comment *Generated pages*.
+  `[role="alert"]` for errors. Where the site shows a notice at collection, a `<section class="collection-notice">`
+  with an `<h3>` and short paragraphs comes before the submit button, in place of the privacy line. The pages on the apply hostname -- the apply form, the general application, job alerts,
+  the assistant and its "Page not found" page -- start their `<main>` with the same `<nav class="breadcrumb">`, from
+  Home and All jobs to the page. The starter's stylesheet covers all of it under the comment *Generated pages*.
+
+### Application steps
+
+Job Robot generates the steps inside one form. Style the markup with CSS. Leave the controls and navigation to
+Job Robot. A step looks like this when it is visible.
+
+```html
+<section class="form-step" data-step="0" aria-labelledby="form-step-0">
+  <h3 id="form-step-0" tabindex="-1">Step 1 of 3: About you</h3>
+  <!-- Job Robot inserts the fields here. -->
+</section>
+```
+
+- Style the heading with `.form-step > h3`. It receives focus when the applicant changes steps. Keep its focus
+  outline visible. The count changes when an answer skips a step, so use the heading Job Robot supplies.
+- The form places Back, Next and the submit button in `.step-navigation` after the sections. Save for later
+  can appear there too. Leave hidden sections and buttons hidden. Avoid rules that override `[hidden]` or
+  `display: none`.
+- A review step uses the same section markup. If signing is enabled, the final section uses
+  `data-step="signing"` and the heading ID `form-step-signing`. A form without steps can place fields directly
+  under the form.
 
 ## The job page
 
@@ -120,19 +171,26 @@ application form below Apply, so restyle a copy of it.
   |---|---|---|
   | `{{job.title}}` | the role's title, as text | at least once, inside the `<h1>` |
   | `{{job.company}}` | the company the role names, as text | at least once |
-  | `{{job.places}}` | the role's places, joined as the listing writes them, as text | at least once |
+  | `{{job.places}}` | the role's places, as text: a US place as its city and state, "Bensenville, Illinois", with no "United States"; elsewhere city, region and country | at least once |
   | `{{job.posted}}` | the date it was posted, in the site's time zone and language, as text | any |
+  | `{{job.postedAgo}}` | how long ago it was posted, as the cards say it ("Posted 5 weeks ago"), as of the site's last publication, as text | any |
+  | `{{job.brief}}` | the first line or two of the role's generated summary, about 160 characters at most and cut after a sentence or a whole word, as text; empty when the role has no summary | any |
   | `{{job.fact:KEY}}` | one classification's value, such as `{{job.fact:type}}`; empty when the role has none | any |
   | `{{job.applyUrl}}` | the role's address on the apply hostname | any, only at the start of an `<a href>` |
-  | `{{job.facts}}` | every fact the role states, as a `<dl class="facts">`, each date in a `<time>` | exactly once |
+  | `{{job.facts}}` | every fact the role states, as a `<dl class="facts">`, each date in a `<time>`, "Updated" among them where the role's content changed after the day it was posted; a value such as "Not Applicable" is left out, and a reference ID, where the site publishes them, is labelled "Job ID" | exactly once |
   | `{{job.summary}}` | the summary `<section>`, where the role has one | at most once |
   | `{{job.description}}` | the role's description, as the HTML its feed gave | exactly once |
   | `{{job.requirements}}` | the `<section>` of what the role requires | exactly once |
   | `{{job.apply}}` | the Apply link, `<a class="button">` | exactly once |
   | `{{job.applyForm}}` | the application form on the page, in a `<section class="apply-form" id="apply">` (below) | at most once, after `{{job.apply}}` |
   | `{{job.accommodation}}` | where to ask for an accommodation, `<p class="accommodation">`, or nothing | exactly once |
+  | `{{job.howWeHire}}` | how the site hires, `<section class="how-we-hire">` with an `<ol>` of steps and up to two `<p>`, or nothing where the site hasn't said; a template that leaves it out gets it after `{{job.accommodation}}` | at most once |
+  | `{{job.team}}` | the teams that hire for the role (ADR 0148), `<section class="team">` with an `<h3>` and a `<p>` for each, or nothing where no team names what the role is listed under; a template that leaves it out gets it after how the site hires | at most once |
+  | `{{job.benefits}}` | the site's benefits, `<section class="benefits">` with a `<ul>` and a link to `/working-here.html`, or nothing; left out, it comes after the team | at most once |
+  | `{{job.faqs}}` | the site's common questions, `<section class="faqs">` with a `<details>` for each, or nothing; left out, it comes after the benefits | at most once |
+  | `{{job.stories}}` | the first two stories the site's employees confirmed (ADR 0148, section 6), `<section class="stories">` with a `<figure>` for each, or nothing; left out, it comes after the common questions | at most once |
   | `{{job.share}}` | the `<section class="share">` of share links | exactly once, after `{{job.apply}}` |
-  | `{{job.related}}` | the related roles' `<section>`, or nothing | exactly once, after `{{job.description}}` |
+  | `{{job.related}}` | the related roles' `<section class="related-jobs">`, or nothing: a list of each role's title as a link, then its place (`<small class="job-place">`) and employment type (`<small class="job-type">`), and the first line or two of its summary (`<p class="job-brief">`) where it has one | exactly once, after `{{job.description}}` |
   | `{{job.back}}` | the listing's address | at least once, only at the start of an `<a href>` |
   | `{{job.markdown}}` | the role's Markdown | at least once, only at the start of an `<a href>` |
 
@@ -141,7 +199,7 @@ application form below Apply, so restyle a copy of it.
 - A slot that becomes markup stands on its own line inside a block such as `<main>`, `<div>`, `<section>` or
   `<article>`, never inside a `<p>`, a heading or a link.
 - `{{job.applyForm}}` puts the application form on the role's page. It becomes a `<section class="apply-form"
-  id="apply">` holding an `<h2>`, the form in an `<iframe>` and a `<p>` with an "Apply on our application page" link
+  id="apply">` holding an `<h2>`, the form in an `<iframe>` and a `<p>` with an "Apply now" link
   (`<a class="button">`). The frame stays hidden until the form says it's ready; then the link is hidden and Apply
   scrolls to the form. If the form never loads, the frame is removed and the link stays. Style the section, the
   `iframe` and the link in your stylesheet; the form inside the frame uses your layout's stylesheet too.
@@ -259,6 +317,13 @@ application form below Apply, so restyle a copy of it.
 
     A key is lower-case letters and digits, starting with a letter. The text is plain, on one line, at most 300
     characters. The employer sets their own on the Site package page.
+
+    Optionally, give a word a label that page shows in place of its key, in plain text of at most 60 characters on
+    one line. Label only words `"words"` declares; a word without a label is shown by its key:
+
+    ```json
+    "wordLabels": { "headline": "Headline above the search", "intro": "Sentence under the headline" }
+    ```
   - Both are filled with escaped text, so they may stand only where text does: in an element's text, the `<title>`
     included, and in a `content`, `alt`, `title` or `aria-label` attribute whose value is in quotes. One in a
     script, a style, a template, a comment, an address, any other attribute or a value without quotes is refused, and
@@ -353,17 +418,19 @@ Usually that file loads Google Tag Manager:
 
 ## Privacy wording for the assistant
 
-If the employer offers the assistant and lets it compare a candidate's resume with the open roles, the privacy notice
-the site links to has to say so. The page is usually the employer's own, outside the package; give them this
-paragraph to adapt:
+If the employer offers the assistant and turns on resume matching, the privacy notice the site links to has to say
+so; matching is not offered without one. The page is usually the employer's own, outside the package; give them this
+paragraph to adapt (version 2, 2026-12-19: it names Anthropic, its 30 days' retention and processing in the United
+States, which version 1 did not):
 
 > **Careers assistant.** Our careers site offers an assistant that answers questions about our open roles from the
-> roles and pages the site publishes. If you choose to upload your resume to it, its text is read by an automated
-> assistant to compare it with our open roles, with email addresses, telephone numbers and links removed first. The
-> assistant does not keep it: the document is deleted once the comparison is made, the comparison is shown to you
-> alone, and it is not part of any application. Nothing reaches us unless you apply. The assistant runs on a model
-> service our platform operator has approved for this site's processing jurisdiction. What you ask it is not
-> stored.
+> roles and pages the site publishes. Your questions, and if you choose to compare your resume with our roles, its
+> text, are processed in the United States: they are sent through SnapHop, our careers site's provider, to
+> Anthropic's Claude Haiku model, which keeps them for 30 days and does not train its models on them. Email addresses, telephone numbers and links are removed from a
+> resume first; the rest, your name included, is used. The assistant does not keep your resume: an uploaded document
+> is deleted once the comparison is made, the comparison is shown to you alone, and it is not part of any
+> application. Nothing reaches us unless you apply. A conversation keeps its last few turns, without your resume's
+> text, for two hours at most, so the assistant can answer a follow-up.
 
 ## Privacy wording for job alerts
 
@@ -377,6 +444,15 @@ words go. Give them this paragraph to adapt:
 > confirm it from the email we send, and one you don't confirm within 48 hours is deleted. We email you at most once a
 > day, only when a new role matches. Every email has a link that stops the alert and deletes it, and an alert runs for
 > a year. Nothing reaches us unless you apply.
+
+## Privacy wording for where applications come from
+
+Every site records where each application came from (ADR 0145): the name of the outside site that sent the candidate to
+the role's page, and the campaign and kind of link where the link names them. The privacy notice the site links to has
+to say so. Give the employer this sentence to add:
+
+> **Where you came from.** With your application we keep the name of the site that sent you to the job, and the
+> campaign and kind of link where the link names them, only to count which ones bring applications.
 
 ## Files and paths
 
@@ -395,7 +471,8 @@ words go. Give them this paragraph to adapt:
   `/jobs/`, `/assets/`, `/page/`, `/apply/`, `/api/` and `/sitemaps/` (anything under them), and `/sitemap.xml`,
   `/robots.txt`, `/llms.txt`, `/llms-full.txt`, `/manifest.json`, `/index.md`, `/404.html` (the site's "Page not
   found" page, drawn in your layout), `/page-views.html` (what a site that counts its page views counts, and the way
-  for a visitor to object, drawn in your layout and published only while the site counts them), `/js/beacon.js`
+  for a visitor to object, drawn in your layout and published only while the site counts them; link it with
+  `{{pageViews}}`, never by its path, which would be a dead link on a site that counts nothing), `/js/beacon.js`
   (the script that counts them; the rest of `js/` is yours), `/applied.html` and `/js/applied.js` when the package
   names a tracking script (see Counting applications), and any root file named as 32
   hexadecimal characters and `.txt`, which is where a site's IndexNow key goes. Bundlers default to `assets/`; use

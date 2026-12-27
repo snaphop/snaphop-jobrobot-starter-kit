@@ -1,7 +1,7 @@
 # Start in Codex or another CLI coding agent
 
 How to build an employer's career site in **Codex** (or another CLI coding agent that reads `AGENTS.md`, such as
-Cursor, Gemini CLI or OpenCode), check every change offline, and upload it to Job Robot from the same terminal. The
+Cursor or OpenCode), check every change offline, and upload it to Job Robot from the same terminal. The
 rules the package is checked against are all in [`BRIEF.md`](../BRIEF.md).
 
 ## What you need
